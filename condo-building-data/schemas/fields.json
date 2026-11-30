@@ -8,12 +8,12 @@
       "type": "integer",
       "definition": "Assessment vintage of the source record.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "ASMNT_YR, field 4",
-      "derivation": "Require 2025 for this release. Reject mixed-year inputs.",
+      "derivation": "Require 2026 for this release. Reject mixed-year inputs.",
       "review_gate": "G1",
-      "example": "2025",
+      "example": "2026",
       "allowed_values": null,
       "wiki": "docs/fields/assessment_year.md",
       "implementation_status": "specified_not_implemented",
@@ -29,11 +29,12 @@
         "DOR_PORTAL"
       ],
       "source_locator": "File listing, certification metadata and submission identifier",
-      "derivation": "Select Final (F) files and retain revision evidence. FILE_T=R means real property, not Final; never filter FILE_T=F.",
+      "derivation": "Require Final (F) for the production input manifest and retain revision evidence. Preliminary (P) may be retained only in a separate labeled supplemental manifest, excluded from Final production inputs unless scope is explicitly changed. FILE_T=R means real property, not Final; never filter FILE_T=F.",
       "review_gate": "G1",
       "example": "F",
       "allowed_values": [
-        "F"
+        "F",
+        "P"
       ],
       "wiki": "docs/fields/roll_stage.md",
       "implementation_status": "specified_not_implemented",
@@ -46,7 +47,7 @@
       "type": "string",
       "definition": "County name without the word County.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "CO_NO, field 1; county lookup",
       "derivation": "Map DOR code, which is not a FIPS code, to canonical county name. Preserve the original code in lineage.",
@@ -64,7 +65,7 @@
       "type": "array[string]",
       "definition": "All source parcel identifiers linked to this building.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "PARCEL_ID, field 2",
       "derivation": "Qualify by county and assessment year; preserve punctuation and leading zeros. Use a parcel-building bridge for many-to-many matches.",
@@ -82,10 +83,9 @@
       "type": "string",
       "definition": "DOR use classification used for inclusion.",
       "source_ids": [
-        "DOR_GUIDE_2025",
-        "DOR_STANDARDS_2025"
+        "DOR_GUIDE_2026"
       ],
-      "source_locator": "DOR_UC, field 8; Addendum E",
+      "source_locator": "DOR_UC, field 8; 2026 public NAL use-code table",
       "derivation": "Normalize to three digits. Include 004 and 005; retain 009 as relationship evidence only. Review county coding exceptions before any inclusion change.",
       "review_gate": "G1",
       "example": "004",
@@ -104,7 +104,7 @@
       "type": "object",
       "definition": "Unmodified physical street, supplemental address, city and ZIP source values.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "PHY_ADDR1, PHY_ADDR2, PHY_CITY, PHY_ZIPCD; fields 99-102",
       "derivation": "Preserve input strings as a single source-address object. Do not replace physical address with owner mailing address.",
@@ -122,7 +122,7 @@
       "type": "string",
       "definition": "Building street address with dwelling-unit identifiers removed.",
       "source_ids": [
-        "DOR_GUIDE_2025",
+        "DOR_GUIDE_2026",
         "PROJECT_METHOD"
       ],
       "source_locator": "PHY_ADDR1 and PHY_ADDR2; versioned normalization rules",
@@ -141,7 +141,7 @@
       "type": "string",
       "definition": "City attached to the physical address.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "PHY_CITY, field 101",
       "derivation": "Normalize spelling using approved lookup; preserve source. Do not treat postal city as governing jurisdiction.",
@@ -159,7 +159,7 @@
       "type": "string",
       "definition": "Five-digit physical-address ZIP Code.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "PHY_ZIPCD, field 102",
       "derivation": "Keep as a five-character string. Preserve leading zeros; extract first five digits only from a valid ZIP+4. Do not pad malformed values into invented ZIPs.",
@@ -231,7 +231,7 @@
       "type": "integer|null",
       "definition": "Actual construction year reported for the resolved building.",
       "source_ids": [
-        "DOR_GUIDE_2025",
+        "DOR_GUIDE_2026",
         "COUNTY_PROPERTY"
       ],
       "source_locator": "ACT_YR_BLT, field 49",
@@ -250,7 +250,7 @@
       "type": "integer|null",
       "definition": "Effective age year as reported in assessment data.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "EFF_YR_BLT, field 48",
       "derivation": "Preserve separately from actual construction and permit dates; never use it as proof of a later code edition or retrofit.",
@@ -268,7 +268,7 @@
       "type": "integer|null",
       "definition": "Distinct dwelling units assigned to the building.",
       "source_ids": [
-        "DOR_GUIDE_2025",
+        "DOR_GUIDE_2026",
         "COUNTY_PROPERTY"
       ],
       "source_locator": "NO_RES_UNTS, field 52",
@@ -287,7 +287,7 @@
       "type": "number|null; USD",
       "definition": "Sum of attributable source just values for the building.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "JV, field 11",
       "derivation": "Sum each attributable value once. No pro-rata allocation across buildings without supported allocation evidence. Missing contributions produce an incomplete/unknown total with coverage retained.",
@@ -305,7 +305,7 @@
       "type": "number|null; square feet",
       "definition": "Aggregated NAL effective living/usable area on the source basis.",
       "source_ids": [
-        "DOR_GUIDE_2025"
+        "DOR_GUIDE_2026"
       ],
       "source_locator": "TOT_LVG_AREA, field 50",
       "derivation": "Sum attributable areas once. Preserve the source effective-area basis, which can include adjusted components. Do not relabel it as interior area or footprint area.",
@@ -377,7 +377,7 @@
       "type": "string|null",
       "definition": "Building-specific source construction description.",
       "source_ids": [
-        "DOR_GUIDE_2025",
+        "DOR_GUIDE_2026",
         "COUNTY_PROPERTY",
         "PERMIT_RECORD"
       ],
@@ -1236,7 +1236,7 @@
       "source_locator": "Acquisition, derivation or review event; see data model",
       "derivation": "Retain file revision/RS_ID where applicable and document which Final release was selected.",
       "review_gate": "G5",
-      "example": "2025 Final, selected submission identifier.",
+      "example": "2026 Final, selected submission identifier.",
       "allowed_values": null,
       "wiki": "docs/fields/source_version.md",
       "implementation_status": "specified_not_implemented",
@@ -1421,6 +1421,166 @@
       "wiki": "docs/fields/run_id.md",
       "implementation_status": "specified_not_implemented",
       "method_version": "0.1.0"
+    },
+    {
+      "id": "county_code",
+      "label": "DOR county code",
+      "group": "source_inventory",
+      "type": "string",
+      "definition": "Two-digit DOR county number, distinct from FIPS.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Match the publisher filename code and CO_NO against config/counties.json. Preserve it as a string.",
+      "review_gate": "G1",
+      "example": "11",
+      "allowed_values": null,
+      "wiki": "docs/fields/county_code.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_availability",
+      "label": "Source availability",
+      "group": "source_inventory",
+      "type": "enum",
+      "definition": "Availability of a county/year/Final candidate in the checked publisher listing.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "candidate_found requires one matching name/code/year/path. multiple_candidates requires review. not_listed is a directory coverage gap, not proof a file does not exist elsewhere.",
+      "review_gate": "G1",
+      "example": "candidate_found",
+      "allowed_values": [
+        "candidate_found",
+        "multiple_candidates",
+        "not_listed"
+      ],
+      "wiki": "docs/fields/source_availability.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "candidate_count",
+      "label": "Candidate count",
+      "group": "source_inventory",
+      "type": "integer",
+      "definition": "Number of publisher-listed files matching the county and requested Final vintage.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Count matching records before selection; duplicates are not silently deduplicated or ranked by modification date.",
+      "review_gate": "G1",
+      "example": "0 for the observed DeSoto listing gap.",
+      "allowed_values": null,
+      "wiki": "docs/fields/candidate_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_file_name",
+      "label": "Source file name",
+      "group": "source_inventory",
+      "type": "string|null",
+      "definition": "Publisher-listed archive name.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Retain exact name; validate county, year, Final token and folder. Do not infer certified revision date from the name.",
+      "review_gate": "G1",
+      "example": "Alachua 11 Final NAL 2026.zip",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_file_name.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_file_bytes",
+      "label": "Source file bytes",
+      "group": "source_inventory",
+      "type": "integer|null",
+      "definition": "Publisher-listed archive length in bytes.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Require downloaded archive length to match. A match is an integrity check, not proof of contents; retain SHA-256 and ZIP/schema checks separately.",
+      "review_gate": "G1",
+      "example": "A size mismatch stops acquisition validation.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_file_bytes.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_modified_at",
+      "label": "Publisher modification time",
+      "group": "source_inventory",
+      "type": "UTC timestamp|null",
+      "definition": "Modification time reported by the directory.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Preserve as publication metadata. Do not treat it as certification date, permit date or proof all VAB changes are incorporated.",
+      "review_gate": "G1",
+      "example": "An October publication time does not identify a final certification date.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_modified_at.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "acquisition_status",
+      "label": "Acquisition status",
+      "group": "source_inventory",
+      "type": "enum",
+      "definition": "Outcome of downloading and checking the selected source archive.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "not_acquired, acquired_validated or failed. acquired_validated means byte length, ZIP CRC, expected headers and first-row county/year/type checks passed; it does not mean all-row or G1 approval.",
+      "review_gate": "G1",
+      "example": "not_acquired for a county with no selected Final candidate.",
+      "allowed_values": [
+        "not_acquired",
+        "acquired_validated",
+        "failed"
+      ],
+      "wiki": "docs/fields/acquisition_status.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "validation_summary",
+      "label": "Source validation summary",
+      "group": "source_inventory",
+      "type": "string|null",
+      "definition": "Specific checks completed and their limits, or an acquisition error.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Record results from scripts/nal_sources.py; keep full-row checks and human gate approval explicitly pending until completed.",
+      "review_gate": "G1",
+      "example": "All-row validation and inclusion reconciliation remain pending.",
+      "allowed_values": null,
+      "wiki": "docs/fields/validation_summary.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
     }
   ]
 }

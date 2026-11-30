@@ -2,8 +2,8 @@
   "project": {
     "id": "P-RED-5",
     "uuid": "b61a0553-5015-405a-a66c-c2116359bfb5",
-    "name": "Florida Condo & Cooperative Building Data — 2025 Final",
-    "url": "https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2025-final-5d21e7a8aacf"
+    "name": "Florida Condo & Cooperative Building Data â€” 2026 Final",
+    "url": "https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf"
   },
   "created_date_local": "2026-11-29",
   "timezone": "America/Chicago",
@@ -14,7 +14,8 @@
       "scope_keys": [
         "S01",
         "S02",
-        "S03"
+        "S03",
+        "S15"
       ]
     },
     "M2": {
@@ -74,7 +75,7 @@
   "issues": {
     "S01": {
       "id": "RED-90",
-      "url": "https://linear.app/redbrookinsurance/issue/RED-90/inventory-2025-final-nal-for-all-67-counties"
+      "url": "https://linear.app/redbrookinsurance/issue/RED-90/inventory-2026-final-nal-for-all-67-counties"
     },
     "S02": {
       "id": "RED-91",
@@ -127,6 +128,10 @@
     "S14": {
       "id": "RED-103",
       "url": "https://linear.app/redbrookinsurance/issue/RED-103/complete-independent-qa-and-reproducible-release"
+    },
+    "S15": {
+      "id": "RED-104",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-104/track-desoto-preliminary-until-its-2026-final-nal-is-available"
     }
   }
 }

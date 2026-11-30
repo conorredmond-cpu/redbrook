@@ -1,7 +1,7 @@
 # Project working rules
 
 - This is a corporate repository subdirectory, not a nested Git repository. Preserve unrelated files.
-- Scope begins with 2025 Final NAL for all Florida condos and cooperatives. No silent preliminary/year substitutions or duplicate Final revisions.
+- Scope begins with 2026 Final NAL for all Florida condos and cooperatives. No silent preliminary/year substitutions or duplicate Final revisions.
 - Every project field needs a wiki and every substantive value needs source/status lineage. Extend nested object definitions before implementation.
 - Keep verified, explicit carrier rule, code-based assumption and unknown separate. Unknown is not absent. Human review cannot convert an assumption into a fact.
 - Resolve physical buildings; do not equate a parcel, address or condo association with one building. Preserve source rows and allocation audit trails.

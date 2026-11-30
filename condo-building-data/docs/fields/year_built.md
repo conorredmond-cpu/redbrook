@@ -8,7 +8,7 @@ Actual construction year reported for the resolved building.
 
 ## Source and locator
 
-- `DOR_GUIDE_2025`: [2025 public NAL, SDF and NAP user guide](https://floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/User%20Guides/2025%20Users%20guide%20and%20quick%20reference/2025_NAL_SDF_NAP_Users_Guide.pdf). Status: `reference_reviewed`.
+- `DOR_GUIDE_2026`: [2026 public NAL, SDF and NAP user guide](https://www.floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/User%20Guides/2026%20Users%20guide%20and%20quick%20reference/2026_NAL_SDF_NAP_Users_Guide.pdf). Status: `reference_reviewed`.
 - `COUNTY_PROPERTY`: County property-appraiser building records. Status: `to_select`.
 
 Exact mapping or required evidence: ACT_YR_BLT, field 49.

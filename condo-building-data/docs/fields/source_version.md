@@ -26,7 +26,7 @@ Missing, conflicting, ambiguous-scope or unsupported evidence follows [manual re
 
 ## Worked example
 
-2025 Final, selected submission identifier.
+2026 Final, selected submission identifier.
 
 Examples are synthetic or methodological, not assessed buildings.
 

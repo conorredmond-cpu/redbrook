@@ -1,0 +1,10 @@
+{
+  "record_key": "nal-inventory-2026-11-30T013427861173Z",
+  "source_uri": "https://www.floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL/2026F')?$expand=Folders,Files",
+  "source_locator": "Folders.results / Files.results; public browser excludes tilde-prefixed names",
+  "source_sha256": "3c73c72bd6d0292ceb00cc33e0b474919ea88d277b443b2cdd61a29b09474803",
+  "retrieved_at": "2026-11-30T01:34:27.861173Z",
+  "source_version": "2026F directory listing",
+  "evidence_status": "verified",
+  "decision_reason": "Publication timestamps are not final-certification dates; G1 remains pending."
+}

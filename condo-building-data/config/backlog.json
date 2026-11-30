@@ -3,13 +3,13 @@
   "items": [
     {
       "key": "S01",
-      "title": "Inventory 2025 Final NAL for all 67 counties",
+      "title": "Inventory 2026 Final NAL for all 67 counties",
       "depends_on": [],
       "acceptance": "Selected Final revisions or explicit gaps; year/stage evidence and public coverage limitations recorded.",
       "gate": "G1",
-      "status": "not_started",
+      "status": "complete",
       "linear_issue_id": "RED-90",
-      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-90/inventory-2025-final-nal-for-all-67-counties"
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-90/inventory-2026-final-nal-for-all-67-counties"
     },
     {
       "key": "S02",
@@ -19,7 +19,7 @@
       ],
       "acceptance": "External files hashed; versions and source locators retained; no raw property data in Git.",
       "gate": "G1",
-      "status": "not_started",
+      "status": "complete",
       "linear_issue_id": "RED-91",
       "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-91/acquire-selected-files-and-register-evidence"
     },
@@ -27,7 +27,8 @@
       "key": "S03",
       "title": "Verify condo/cooperative inclusion and reconcile county controls",
       "depends_on": [
-        "S02"
+        "S02",
+        "S15"
       ],
       "acceptance": "004/005 tested, 009 relationship treatment explicit, coding gaps reviewed; G1 approved.",
       "gate": "G1",
@@ -169,7 +170,19 @@
       "status": "not_started",
       "linear_issue_id": "RED-103",
       "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-103/complete-independent-qa-and-reproducible-release"
+    },
+    {
+      "key": "S15",
+      "title": "Track DeSoto Preliminary until its 2026 Final NAL is available",
+      "depends_on": [
+        "S01"
+      ],
+      "acceptance": "Authoritative Final replacement acquired and validated, or explicit G1 coverage/scope disposition recorded; Preliminary never silently substituted.",
+      "gate": "G1",
+      "status": "not_started",
+      "linear_issue_id": "RED-104",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-104/track-desoto-preliminary-until-its-2026-final-nal-is-available"
     }
   ],
-  "linear_project_url": "https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2025-final-5d21e7a8aacf"
+  "linear_project_url": "https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf"
 }

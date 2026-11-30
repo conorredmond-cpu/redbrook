@@ -1,6 +1,6 @@
 {
   "project": "Florida condominium and cooperative building data",
-  "assessment_year": 2025,
+  "assessment_year": 2026,
   "roll_stage": "F",
   "expected_counties": 67,
   "inclusion_use_codes": [
@@ -31,7 +31,7 @@
   ],
   "default_risk_category": null,
   "likely_scenario_enabled": false,
-  "source_files_acquired": 0,
+  "source_files_acquired": 67,
   "buildings_assessed": 0,
   "gates": {
     "G1": "pending",
@@ -39,5 +39,7 @@
     "G3": "pending",
     "G4": "pending",
     "G5": "pending"
-  }
+  },
+  "final_source_files_acquired": 66,
+  "supplemental_source_files_acquired": 1
 }

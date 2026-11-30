@@ -1,0 +1,10 @@
+{
+  "record_key": "nal-supplemental-2026-11-30T014037.077252Z",
+  "source_uri": "https://www.floridarevenue.com/property/dataportal/_api/web/GetFolderByServerRelativeUrl('/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL/2026P')?$expand=Folders,Files",
+  "source_locator": "Files.results; DeSoto Preliminary archive",
+  "source_sha256": "85401036cf4e6df64a15e69e10bd6d2c50cdf0e747200e2dc2ae915ec12f1019",
+  "retrieved_at": "2026-11-30T01:40:37.077252Z",
+  "source_version": "2026P directory listing",
+  "evidence_status": "verified",
+  "decision_reason": "Separate supplemental evidence; Final coverage remains 66/67."
+}

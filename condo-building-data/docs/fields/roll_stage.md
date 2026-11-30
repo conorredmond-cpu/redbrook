@@ -6,7 +6,7 @@ Field: `roll_stage` | Group: identity | Type/units: string
 
 Certification stage of the selected source file.
 
-Allowed values: F.
+Allowed values: F, P. P is supplemental only; the production input requirement remains F.
 
 ## Source and locator
 
@@ -18,7 +18,7 @@ Reference documents have been identified where marked reviewed. No building valu
 
 ## Derivation
 
-Select Final (F) files and retain revision evidence. FILE_T=R means real property, not Final; never filter FILE_T=F.
+Require Final (F) for the production input manifest and retain revision evidence. Preliminary (P) may be retained only in a separate labeled supplemental manifest, excluded from Final production inputs unless scope is explicitly changed. FILE_T=R means real property, not Final; never filter FILE_T=F.
 
 ## Evidence, missing values and review
 

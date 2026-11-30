@@ -8,7 +8,7 @@ Effective age year as reported in assessment data.
 
 ## Source and locator
 
-- `DOR_GUIDE_2025`: [2025 public NAL, SDF and NAP user guide](https://floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/User%20Guides/2025%20Users%20guide%20and%20quick%20reference/2025_NAL_SDF_NAP_Users_Guide.pdf). Status: `reference_reviewed`.
+- `DOR_GUIDE_2026`: [2026 public NAL, SDF and NAP user guide](https://www.floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/User%20Guides/2026%20Users%20guide%20and%20quick%20reference/2026_NAL_SDF_NAP_Users_Guide.pdf). Status: `reference_reviewed`.
 
 Exact mapping or required evidence: EFF_YR_BLT, field 48.
 

@@ -4,7 +4,7 @@
 
 | Decision | Record |
 | --- | --- |
-| Initial assessment vintage | **2025 Final**, selected by Conor on 2026-11-29. Keep configurable for later years. |
+| Initial assessment vintage | **2026 Final**, selected by Conor on 2026-11-29, superseding the earlier 2025 Final choice that day. Keep configurable for later years. |
 | Population | All publicly available Florida condos and cooperatives, using all counties' authoritative Final inputs. Investigate coding/coverage exceptions. |
 | Current scenario | Code-floor base first. Keep assumptions distinct from verified observations. Likely scenario deferred. |
 | Building resolution | Geometry-supported individual building aggregation; strip dwelling-unit tokens while preserving building identity; explicit collision review. |
@@ -21,8 +21,16 @@ These are documented design defaults, not completed human gate approvals: stable
 
 ## Decisions needed during implementation
 
-1. **Source inventory gate:** select one authoritative 2025 Final revision per county; identify public gaps and the approved external data/evidence storage destination. No preliminary/year substitution by default.
+1. **Source inventory gate:** select one authoritative 2026 Final revision per county; identify public gaps and the approved external data/evidence storage destination. No preliminary/year substitution by default.
 2. **Before scaling:** assign reviewers for GIS, code applicability and release QA; approve calibration size, error tolerances and boundary treatment based on observed sources.
 3. **Before carrier modeling:** confirm Citizens HO-6-only mapping versus additional programs, the current rules and MF class definitions. Statewide data ingestion does not wait for this later rating decision.
 
-No more decisions are required to commit this scope package. Pipeline implementation and data acquisition are the next work stage; no source files or building assessments are claimed complete.
+No more decisions are required to commit this scope package. Pipeline implementation and data acquisition are the next work stage; source acquisition is recorded separately from pending all-row validation and building assessment.
+
+## 2026-11-29: assessment-year change
+
+The live directory exposes 2026F/2026P. Conor explicitly chose 2026 Final. The prepared 2025 request was never submitted and is retired. FBC 2023 remains the common wind reference. The 2026 Final inventory identifies 66 listed counties and a DeSoto gap; source publication dates are not asserted to be certification dates.
+
+## 2026-11-29: DeSoto source-stage distinction
+
+Conor identified DeSoto in the 2026P directory. The Preliminary archive is acquired as separate supplemental evidence; it is not a selected Final source. No external request has been submitted or authorized. Source inventory and acquisition are complete for the 66 selected Final archives, while G1 remains pending.

@@ -8,7 +8,7 @@ Building street address with dwelling-unit identifiers removed.
 
 ## Source and locator
 
-- `DOR_GUIDE_2025`: [2025 public NAL, SDF and NAP user guide](https://floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/User%20Guides/2025%20Users%20guide%20and%20quick%20reference/2025_NAL_SDF_NAP_Users_Guide.pdf). Status: `reference_reviewed`.
+- `DOR_GUIDE_2026`: [2026 public NAL, SDF and NAP user guide](https://www.floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/User%20Guides/2026%20Users%20guide%20and%20quick%20reference/2026_NAL_SDF_NAP_Users_Guide.pdf). Status: `reference_reviewed`.
 - `PROJECT_METHOD`: Redbrook project decisions and derivation methods. Status: `project_method`.
 
 Exact mapping or required evidence: PHY_ADDR1 and PHY_ADDR2; versioned normalization rules.

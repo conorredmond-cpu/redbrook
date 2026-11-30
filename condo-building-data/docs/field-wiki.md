@@ -1,6 +1,6 @@
 # Field wiki
 
-Every defined business field and shared provenance field has its own page. These are method specifications, not completed property assessments. A field is not production-ready until its implementation, actual sources and relevant review gate are complete.
+Every defined business, source-inventory and shared audit field has an individual wiki. Field implementation and production approval are separate; no building has been assessed.
 
 ## Identity
 
@@ -111,3 +111,16 @@ Every defined business field and shared provenance field has its own page. These
 | [Review time](fields/reviewed_at.md) | UTC time of an actual decision. |
 | [Decision reason](fields/decision_reason.md) | Reason for a derivation, exception or review disposition. |
 | [Run ID](fields/run_id.md) | Identifier for a reproducible processing run. |
+
+## Source Inventory
+
+| Field | Definition |
+| --- | --- |
+| [DOR county code](fields/county_code.md) | Two-digit DOR county number, distinct from FIPS. |
+| [Source availability](fields/source_availability.md) | Availability of a county/year/Final candidate in the checked publisher listing. |
+| [Candidate count](fields/candidate_count.md) | Number of publisher-listed files matching the county and requested Final vintage. |
+| [Source file name](fields/source_file_name.md) | Publisher-listed archive name. |
+| [Source file bytes](fields/source_file_bytes.md) | Publisher-listed archive length in bytes. |
+| [Publisher modification time](fields/source_modified_at.md) | Modification time reported by the directory. |
+| [Acquisition status](fields/acquisition_status.md) | Outcome of downloading and checking the selected source archive. |
+| [Source validation summary](fields/validation_summary.md) | Specific checks completed and their limits, or an acquisition error. |

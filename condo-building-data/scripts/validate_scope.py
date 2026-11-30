@@ -23,7 +23,7 @@ source_ids = {s['id'] for s in sources}
 
 require(len(ids) == len(set(ids)), 'Duplicate dictionary field ID')
 require(len(sources) == len(source_ids), 'Duplicate source ID')
-require(config['assessment_year'] == 2025 and config['roll_stage'] == 'F', 'Initial release must use 2025 Final')
+require(config['assessment_year'] == 2026 and config['roll_stage'] == 'F', 'Initial release must use 2026 Final')
 require(set(config['inclusion_use_codes']) == {'004','005'}, 'Condo/cooperative inclusion codes changed')
 require(config['wind_regions'] == ['HVHZ','WBDR','None','Unknown'], 'Wind Region must preserve Unknown and HVHZ precedence')
 require(set(config['evidence_statuses']) == {'verified','explicit carrier rule','code-based assumption','unknown'}, 'Evidence categories changed')
@@ -91,6 +91,25 @@ for page in ROOT.rglob('*.md'):
         require(not re.search(r'(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})', line), f'{page}: possible credential')
 
 require(not (ROOT/'.git').exists(), 'Corporate subdirectory must not contain a nested Git repository')
+inventory_path = ROOT/'sources/inventories'/f"{config['assessment_year']}-final"/'counties.json'
+if inventory_path.exists():
+    final_rows=json.loads(inventory_path.read_text(encoding='utf-8'))
+    require(len(final_rows)==67 and {r['county_code'] for r in final_rows}==set(counties), 'Final inventory must account for all 67 counties')
+    require(all(r['roll_stage']=='F' and r['assessment_year']==config['assessment_year'] for r in final_rows), 'Preliminary/other-year evidence leaked into Final inventory')
+    all_rows=[]
+    for manifest in (ROOT/'sources/inventories').glob('*/counties.json'):
+        rows=json.loads(manifest.read_text(encoding='utf-8'))
+        for row in rows:
+            require(set(row)<=set(ids), f'{manifest}: undocumented source-audit field')
+            if row['acquisition_status']=='acquired_validated':
+                require(bool(re.fullmatch(r'[a-f0-9]{64}',row['source_sha256'] or '')), 'Acquired archive missing SHA-256')
+                require(row['source_file_bytes']>0 and bool(row['validation_summary']), 'Acquired archive missing size/check evidence')
+                require(f"/{row['assessment_year']}{row['roll_stage']}/" in row['source_uri'], 'Source URL does not match declared year/stage')
+                all_rows.append(row)
+    require(len(all_rows)==config['source_files_acquired'], 'Acquisition count disagrees with manifests')
+    indexed=read_json('sources/acquired-assets.json')['assets']
+    require(len(indexed)==len(all_rows), 'Asset register count disagrees with detailed manifests')
+    require({(r['record_key'],r['source_sha256']) for r in indexed}=={(r['record_key'],r['source_sha256']) for r in all_rows}, 'Asset register checksum crosswalk differs from manifests')
 if errors:
     print('\n'.join('ERROR: '+e for e in errors))
     sys.exit(1)

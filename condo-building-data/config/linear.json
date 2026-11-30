@@ -1,0 +1,132 @@
+{
+  "project": {
+    "id": "P-RED-5",
+    "uuid": "b61a0553-5015-405a-a66c-c2116359bfb5",
+    "name": "Florida Condo & Cooperative Building Data — 2025 Final",
+    "url": "https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2025-final-5d21e7a8aacf"
+  },
+  "created_date_local": "2026-11-29",
+  "timezone": "America/Chicago",
+  "milestones": {
+    "M1": {
+      "id": "84e9c573-f423-450b-a6cf-32c4027efe3d",
+      "name": "1. Source inventory and acquisition",
+      "scope_keys": [
+        "S01",
+        "S02",
+        "S03"
+      ]
+    },
+    "M2": {
+      "id": "7154e09c-6a2f-48d6-8644-f8345206a256",
+      "name": "2. Annual parcel master",
+      "scope_keys": [
+        "S04"
+      ]
+    },
+    "M3": {
+      "id": "2090040a-ad09-4995-89d9-176b2f71e210",
+      "name": "3. Physical building master",
+      "scope_keys": [
+        "S05",
+        "S06",
+        "S07"
+      ]
+    },
+    "M4": {
+      "id": "05328260-7c8b-4c96-89f6-dab033b4828b",
+      "name": "4. Location and wind reference",
+      "scope_keys": [
+        "S08",
+        "S09",
+        "S10"
+      ]
+    },
+    "M5": {
+      "id": "453552e1-5b9d-47b8-945e-7048173baeaa",
+      "name": "5. Code-floor base scenario",
+      "scope_keys": [
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    "M6": {
+      "id": "41291e3a-1925-42ad-8f9a-98296ac19268",
+      "name": "6. Audited release",
+      "scope_keys": [
+        "S14"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "id": "de7827dc-359c-44a7-9b6d-558b56b7cea4",
+      "title": "Implementation scope and acceptance criteria",
+      "url": "https://linear.app/redbrookinsurance/document/implementation-scope-and-acceptance-criteria-0b3404e55714"
+    },
+    {
+      "id": "183b9485-7cc1-4be0-aba0-95e968d9f97b",
+      "title": "Field wiki and manual review gates",
+      "url": "https://linear.app/redbrookinsurance/document/field-wiki-and-manual-review-gates-414aacc67f36"
+    }
+  ],
+  "issues": {
+    "S01": {
+      "id": "RED-90",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-90/inventory-2025-final-nal-for-all-67-counties"
+    },
+    "S02": {
+      "id": "RED-91",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-91/acquire-selected-files-and-register-evidence"
+    },
+    "S03": {
+      "id": "RED-92",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-92/verify-condocooperative-inclusion-and-reconcile-county-controls"
+    },
+    "S04": {
+      "id": "RED-93",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-93/implement-annual-parcel-import-and-deduplication"
+    },
+    "S05": {
+      "id": "RED-94",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-94/implement-address-normalization-and-requested-id-candidates"
+    },
+    "S06": {
+      "id": "RED-95",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-95/resolve-building-geometry-and-parcel-building-relationships"
+    },
+    "S07": {
+      "id": "RED-96",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-96/build-and-reconcile-requested-building-aggregates"
+    },
+    "S08": {
+      "id": "RED-97",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-97/establish-coordinates-quality-and-jurisdiction"
+    },
+    "S09": {
+      "id": "RED-98",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-98/define-exposure-wind-region-and-wind-reference-workflow"
+    },
+    "S10": {
+      "id": "RED-99",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-99/capture-wind-reports-and-opening-statements"
+    },
+    "S11": {
+      "id": "RED-100",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-100/collect-permit-era-and-alteration-evidence"
+    },
+    "S12": {
+      "id": "RED-101",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-101/approve-feature-and-opening-protection-rule-tables"
+    },
+    "S13": {
+      "id": "RED-102",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-102/build-observed-and-base-code-floor-tables"
+    },
+    "S14": {
+      "id": "RED-103",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-103/complete-independent-qa-and-reproducible-release"
+    }
+  }
+}

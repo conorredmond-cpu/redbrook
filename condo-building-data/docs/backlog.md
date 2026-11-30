@@ -1,22 +1,29 @@
-# Linear-ready backlog
+# Linear implementation backlog
 
-No Linear project or issues have been created for this request. These local planning keys are not Linear issue identifiers. Each task inherits the field-wiki and provenance definition of done.
+[Open the project](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2025-final-5d21e7a8aacf). Created in Redbrook Insurance on 2026-11-29 (America/Chicago). Six milestones and 14 tasks are linked to the versioned scope below. Linear tracks live execution; this file preserves the scope keys and issue crosswalk.
 
-| Key | Task | Depends on | Acceptance | Gate |
-| --- | --- | --- | --- | --- |
-| S01 | Inventory 2025 Final NAL for all 67 counties | None | Selected Final revisions or explicit gaps; year/stage evidence and public coverage limitations recorded. | G1 |
-| S02 | Acquire selected files and register evidence | S01 | External files hashed; versions and source locators retained; no raw property data in Git. | G1 |
-| S03 | Verify condo/cooperative inclusion and reconcile county controls | S02 | 004/005 tested, 009 relationship treatment explicit, coding gaps reviewed; G1 approved. | G1 |
-| S04 | Implement annual parcel import and deduplication | S03 | Year/stage constraints and row accounting pass; source rows and duplicate/revision dispositions preserved. | G1 |
-| S05 | Implement address normalization and requested ID candidates | S04 | Unit tokens removed across both lines; raw strings/ZIPs retained; ambiguous building tokens and collisions queued. | G2 |
-| S06 | Resolve building geometry and parcel-building relationships | S05 | Calibration covers overlapping condo polygons and multi-building parcels; no assumed one-parcel-one-building rule. | G2 |
-| S07 | Build and reconcile requested building aggregates | S06 | Units/value/area conserved; averages use matched populations; conflicts/missingness disclosed; G2 approved. | G2 |
-| S08 | Establish coordinates, quality and jurisdiction | S06 | Points linked to geometry; uncertain geocodes/boundaries reviewed; datum and source dates retained. | G3 |
-| S09 | Define exposure, Wind Region and wind-reference workflow | S08 | Exposure method and region priority approved; edition/risk/standard/speed basis separate; local requirements addressed. | G3 |
-| S10 | Capture wind reports and opening statements | S09 | Saved evidence includes inputs, report dates, scoped statements/conditions; G3 approved. | G3 |
-| S11 | Collect permit-era and alteration evidence | S07, S08 | Construction/alteration scopes and applicable dates distinguished; effective-year shortcuts prohibited. | G4 |
-| S12 | Approve feature and opening-protection rule tables | S10, S11 | Cited decision tables for all 12 fields; unresolved cases return unknown; code reviewer signs G4. | G4 |
-| S13 | Build observed and base code-floor tables | S12 | Requirements, assumptions, installed protection and carrier credits separated; every value has lineage and wiki. | G4 |
-| S14 | Complete independent QA and reproducible release | S07, S13 | Stratified checks, coverage, reconciliation, hashes, approved gates and limitations recorded; G5 signed. | G5 |
+Each task inherits the field-wiki and provenance definition of done. The first source-inventory task is Todo; the remaining tasks are Backlog. Blocking dependencies are configured in Linear. All manual gates remain pending.
 
-Suggested project: **Florida Condo & Cooperative Building Data — 2025 Final**. Milestones: source foundation, building master, wind reference, code-floor base, audited release. Import only after the project is created in the Redbrook Insurance workspace; attach each task to its field wikis, source evidence and Git change. No estimates or assigned reviewers are invented here.
+| Scope key | Linear issue | Task | Depends on | Acceptance | Gate |
+| --- | --- | --- | --- | --- | --- |
+| S01 | [RED-90](https://linear.app/redbrookinsurance/issue/RED-90/inventory-2025-final-nal-for-all-67-counties) | Inventory 2025 Final NAL for all 67 counties | None | Selected Final revisions or explicit gaps; year/stage evidence and public coverage limitations recorded. | G1 |
+| S02 | [RED-91](https://linear.app/redbrookinsurance/issue/RED-91/acquire-selected-files-and-register-evidence) | Acquire selected files and register evidence | RED-90 | External files hashed; versions and source locators retained; no raw property data in Git. | G1 |
+| S03 | [RED-92](https://linear.app/redbrookinsurance/issue/RED-92/verify-condocooperative-inclusion-and-reconcile-county-controls) | Verify condo/cooperative inclusion and reconcile county controls | RED-91 | 004/005 tested, 009 relationship treatment explicit, coding gaps reviewed; G1 approved. | G1 |
+| S04 | [RED-93](https://linear.app/redbrookinsurance/issue/RED-93/implement-annual-parcel-import-and-deduplication) | Implement annual parcel import and deduplication | RED-92 | Year/stage constraints and row accounting pass; source rows and duplicate/revision dispositions preserved. | G1 |
+| S05 | [RED-94](https://linear.app/redbrookinsurance/issue/RED-94/implement-address-normalization-and-requested-id-candidates) | Implement address normalization and requested ID candidates | RED-93 | Unit tokens removed across both lines; raw strings/ZIPs retained; ambiguous building tokens and collisions queued. | G2 |
+| S06 | [RED-95](https://linear.app/redbrookinsurance/issue/RED-95/resolve-building-geometry-and-parcel-building-relationships) | Resolve building geometry and parcel-building relationships | RED-94 | Calibration covers overlapping condo polygons and multi-building parcels; no assumed one-parcel-one-building rule. | G2 |
+| S07 | [RED-96](https://linear.app/redbrookinsurance/issue/RED-96/build-and-reconcile-requested-building-aggregates) | Build and reconcile requested building aggregates | RED-95 | Units/value/area conserved; averages use matched populations; conflicts/missingness disclosed; G2 approved. | G2 |
+| S08 | [RED-97](https://linear.app/redbrookinsurance/issue/RED-97/establish-coordinates-quality-and-jurisdiction) | Establish coordinates, quality and jurisdiction | RED-95 | Points linked to geometry; uncertain geocodes/boundaries reviewed; datum and source dates retained. | G3 |
+| S09 | [RED-98](https://linear.app/redbrookinsurance/issue/RED-98/define-exposure-wind-region-and-wind-reference-workflow) | Define exposure, Wind Region and wind-reference workflow | RED-97 | Exposure method and region priority approved; edition/risk/standard/speed basis separate; local requirements addressed. | G3 |
+| S10 | [RED-99](https://linear.app/redbrookinsurance/issue/RED-99/capture-wind-reports-and-opening-statements) | Capture wind reports and opening statements | RED-98 | Saved evidence includes inputs, report dates, scoped statements/conditions; G3 approved. | G3 |
+| S11 | [RED-100](https://linear.app/redbrookinsurance/issue/RED-100/collect-permit-era-and-alteration-evidence) | Collect permit-era and alteration evidence | RED-96, RED-97 | Construction/alteration scopes and applicable dates distinguished; effective-year shortcuts prohibited. | G4 |
+| S12 | [RED-101](https://linear.app/redbrookinsurance/issue/RED-101/approve-feature-and-opening-protection-rule-tables) | Approve feature and opening-protection rule tables | RED-99, RED-100 | Cited decision tables for all 12 fields; unresolved cases return unknown; code reviewer signs G4. | G4 |
+| S13 | [RED-102](https://linear.app/redbrookinsurance/issue/RED-102/build-observed-and-base-code-floor-tables) | Build observed and base code-floor tables | RED-101 | Requirements, assumptions, installed protection and carrier credits separated; every value has lineage and wiki. | G4 |
+| S14 | [RED-103](https://linear.app/redbrookinsurance/issue/RED-103/complete-independent-qa-and-reproducible-release) | Complete independent QA and reproducible release | RED-96, RED-102 | Stratified checks, coverage, reconciliation, hashes, approved gates and limitations recorded; G5 signed. | G5 |
+
+## Project documents
+
+- [Implementation scope and acceptance criteria](https://linear.app/redbrookinsurance/document/implementation-scope-and-acceptance-criteria-0b3404e55714)
+- [Field wiki and manual review gates](https://linear.app/redbrookinsurance/document/field-wiki-and-manual-review-gates-414aacc67f36)
+
+The project owner is Conor Redmond. Task assignees, reviewer appointments, dates and estimates have not been invented. See the [mapping](../config/linear.json) for milestone and document identifiers.

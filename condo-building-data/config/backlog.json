@@ -32,7 +32,7 @@
       ],
       "acceptance": "004/005 tested, 009 relationship treatment explicit, coding gaps reviewed; G1 approved.",
       "gate": "G1",
-      "status": "not_started",
+      "status": "in_review",
       "linear_issue_id": "RED-92",
       "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-92/verify-condocooperative-inclusion-and-reconcile-county-controls"
     },

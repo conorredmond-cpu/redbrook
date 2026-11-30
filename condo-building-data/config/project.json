@@ -41,5 +41,9 @@
     "G5": "pending"
   },
   "final_source_files_acquired": 66,
-  "supplemental_source_files_acquired": 1
+  "supplemental_source_files_acquired": 1,
+  "source_quality_status": "complete_pending_G1",
+  "source_quality_run_id": "nal-quality-2026-11-30T022024443758Z",
+  "source_quality_report": "reports/2026-nal-quality/README.md",
+  "g1_review_packet": "docs/reviews/g1-2026-source-population.md"
 }

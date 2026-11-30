@@ -25,7 +25,7 @@ These are documented design defaults, not completed human gate approvals: stable
 2. **Before scaling:** assign reviewers for GIS, code applicability and release QA; approve calibration size, error tolerances and boundary treatment based on observed sources.
 3. **Before carrier modeling:** confirm Citizens HO-6-only mapping versus additional programs, the current rules and MF class definitions. Statewide data ingestion does not wait for this later rating decision.
 
-No more decisions are required to commit this scope package. Pipeline implementation and data acquisition are the next work stage; source acquisition is recorded separately from pending all-row validation and building assessment.
+No more decisions are required to commit this scope package. Source acquisition and full-row validation are complete; annual parcel import awaits the concrete G1 coverage/inclusion decision. Building assessment remains pending.
 
 ## 2026-11-29: assessment-year change
 
@@ -34,3 +34,7 @@ The live directory exposes 2026F/2026P. Conor explicitly chose 2026 Final. The p
 ## 2026-11-29: DeSoto source-stage distinction
 
 Conor identified DeSoto in the 2026P directory. The Preliminary archive is acquired as separate supplemental evidence; it is not a selected Final source. No external request has been submitted or authorized. Source inventory and acquisition are complete for the 66 selected Final archives, while G1 remains pending.
+
+## 2026-11-29: G1 proposal ready, not approved
+
+[Full-row controls and the proposed coverage/inclusion decision](reviews/g1-2026-source-population.md) are ready. Proposed next scope: 66 Final counties, 004/005 candidates retained despite missing features, 009 separate, and DeSoto Preliminary excluded from Final. Source coding completeness remains an explicit limitation. No project-owner signoff has been recorded.

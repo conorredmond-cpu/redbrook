@@ -2,7 +2,7 @@
 
 [Open the project](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf). Updated 2026-11-29 (America/Chicago). Six milestones, 14 planned implementation tasks and a DeSoto Final follow-up. Linear tracks live execution; Git preserves scope and crosswalks.
 
-S01 and S02 are complete for the selected 66 Final archives. The DeSoto Preliminary archive is separately retained; S15 tracks the Final-stage gap. All production gates remain pending.
+S01 and S02 are complete for the selected 66 Final archives. The DeSoto Preliminary archive is separately retained; S15 tracks the Final-stage gap. S03 full-row validation is complete and in review; see the [G1 decision packet](reviews/g1-2026-source-population.md). All production gates remain pending.
 
 | Scope key | Linear issue | Task | Depends on | Acceptance | Gate |
 | --- | --- | --- | --- | --- | --- |

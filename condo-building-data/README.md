@@ -21,7 +21,9 @@ The 2026 Final source inventory is complete: 66 publisher-listed county archives
 
 [Source inventory and validation limits](sources/inventories/2026-final/README.md) · [Separate DeSoto Preliminary evidence](sources/inventories/2026-preliminary-supplemental/README.md).
 
-No all-row validation, building assessments or production gate approvals are claimed. [Linear project P-RED-5](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf) contains six milestones, 14 implementation tasks and a separate DeSoto Final follow-up. Source inventory/acquisition tasks are complete; inclusion controls and G1 review are next.
+Full-row source checks are complete: **11,092,084 Final records** reconcile to **1,663,402 condo/cooperative candidates**, 9,428,682 other-use records and zero structural/key quarantines. No duplicate parcel keys were found. DeSoto Preliminary separately contains 605 candidates. Missing attributes remain visible; no buildings have been assessed and no production gate is approved. [G1 review packet](docs/reviews/g1-2026-source-population.md) · [Quality controls](reports/2026-nal-quality/README.md).
+
+[Linear project P-RED-5](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf) contains six milestones, 14 implementation tasks and a separate DeSoto Final follow-up. Source inventory/acquisition and the all-row scan are complete; RED-92 is in review pending the explicit G1 coverage/inclusion decision.
 
 The scope includes all publicly available condominium and cooperative records, including low-, mid- and high-rise buildings. It retains the original 12 mitigation fields. A later likely scenario, commercial-carrier expansion and executable insurance rating are outside the first release.
 

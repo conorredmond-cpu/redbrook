@@ -40,3 +40,7 @@ Construction type, year built, number of stories, roof cover, roof deck attachme
 ## Deferred work
 
 Likely-scenario enhancements, full premium/rating engine, commercial carrier selection, AAIS loss-cost research and actuarial explanation of Citizens' numerical factors. Citizens HO-6 remains prior program context; the July 2026 packet is supporting research, not a complete executable rater or confirmation of all later amendments. Do not attribute numerical factors to ARA 2024 without demonstrated evidence.
+
+## Execution status — 2026-11-29
+
+Inventory, acquisition and full-row validation are complete for 66 Final archives; DeSoto Preliminary remains separate. Final inputs contain 1,663,402 source-coded 004/005 candidates, with no structural/key quarantines or duplicate parcel keys found. [G1 review packet](reviews/g1-2026-source-population.md) documents field missingness and unresolved coding/coverage limits. RED-92 is in review; no G1 approval, production parcel master or building assessment is claimed.

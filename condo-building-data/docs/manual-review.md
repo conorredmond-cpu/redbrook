@@ -26,3 +26,7 @@ Record method approvals with the [gate packet](templates/gate-review.md). A meth
 ## Calibration and release sampling
 
 Review every critical identity collision and unsupported rule application. Add a stratified sample spanning county/source types, condos/cooperatives, building heights, code eras, wind regions and missingness. Before production scaling, set sample size, error tolerances and boundary buffers from source accuracy and observed calibration errors, then record approval. Do not invent universal numeric thresholds before measuring the inputs.
+
+## G1 packet ready for review — 2026-11-29
+
+The [source/population packet](reviews/g1-2026-source-population.md) proposes proceeding with 66 Final counties while retaining DeSoto Preliminary separately. Full-row controls and field missingness are documented. This is a proposed limited-coverage decision; G1 remains pending.

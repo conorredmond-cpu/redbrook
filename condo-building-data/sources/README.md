@@ -25,3 +25,15 @@ python condo-building-data/scripts/nal_sources.py acquire --year 2026 --evidence
 The inventory command refuses to overwrite an existing snapshot. Preserve an old snapshot before a new inventory run. Acquisition may resume against the recorded manifest, preserves existing evidence bytes, and reports any failed checks. Archive contents are read without extracting member paths. These source checks do not approve G1 or replace all-row validation. The asset register is a published snapshot of the two detailed acquisition manifests; update it when additional sources are acquired.
 
 The source CSVs in all 66 Final archives have 167 columns. DeSoto Preliminary has 165; the Final header has EXMPT_47 and EXMPT_48 in addition. The common field order matches in the checked header comparison. Use column names, not fixed positions, when implementation begins.
+
+## Full-row source controls
+
+[The completed source-quality report](../reports/2026-nal-quality/README.md) is distinct from the original acquisition checks. Run the following from the corporate repository root, choosing fresh report and private exception directories for each run. Preserve prior directories and run IDs; never reuse a private output directory because individual exception files are written by source key.
+
+```text
+python condo-building-data/scripts/nal_quality.py --final-evidence-dir <external-2026-final-dir> --supplemental-evidence-dir <external-preliminary-dir> --private-output-dir <fresh-external-quality-run-dir> --output-dir <fresh-report-dir> --workers 2
+python condo-building-data/scripts/validate_quality_report.py
+python -m unittest discover -s condo-building-data/tests -v
+```
+
+The scanner filters normalized DOR_UC 004/005 after row/key checks, counts 009 separately, retains missing attributes and flags repeated parcel keys without silently discarding them. The saved-report validator checks the committed report snapshot and its scanner hash, source lineage, row partitions and field coverage; it does not re-read raw archives or approve G1. Source hashes and directory stage selection remain frozen for the run. The [G1 packet](../docs/reviews/g1-2026-source-population.md) records the proposed decision and limits.

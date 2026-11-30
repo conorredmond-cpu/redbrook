@@ -1568,19 +1568,589 @@
       "label": "Source validation summary",
       "group": "source_inventory",
       "type": "string|null",
-      "definition": "Specific checks completed and their limits, or an acquisition error.",
+      "definition": "Specific completed acquisition or full-row checks and their limits, or a source-scan error.",
       "source_ids": [
         "DOR_LIVE_NAL_DIRECTORY",
         "DOR_GUIDE_2026"
       ],
       "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
-      "derivation": "Record results from scripts/nal_sources.py; keep full-row checks and human gate approval explicitly pending until completed.",
+      "derivation": "Record checks from scripts/nal_sources.py for acquisition and scripts/nal_quality.py for full-row validation. State the scope and limits of each result; automated checks never imply human gate approval.",
       "review_gate": "G1",
-      "example": "All-row validation and inclusion reconciliation remain pending.",
+      "example": "A full-row scan reconciles its source partitions; G1 approval remains pending.",
       "allowed_values": null,
       "wiki": "docs/fields/validation_summary.md",
       "implementation_status": "implemented_pending_gate",
       "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "qa_status",
+      "label": "Full-row scan status",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Whether the acquired archive was fully scanned or the scan failed.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "complete means parsing reached the end and row-accounting assertions passed; it does not mean zero quality exceptions or gate approval. failed publishes unknown counts, not partial counts as complete.",
+      "review_gate": "G1",
+      "example": "complete",
+      "allowed_values": null,
+      "wiki": "docs/fields/qa_status.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "source_column",
+      "label": "Profiled source column",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Exact NAL column whose source values are summarized.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Map by header name. Current profiles cover NO_RES_UNTS, JV, TOT_LVG_AREA, ACT_YR_BLT, EFF_YR_BLT, CONST_CLASS, PHY_ADDR1, PHY_ADDR2, PHY_CITY and PHY_ZIPCD.",
+      "review_gate": "G1",
+      "example": "NO_RES_UNTS",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_column.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "source_use_code",
+      "label": "Source-control land-use cohort",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Normalized three-digit DOR use code for an aggregate source-control cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Apply the documented normalization to valid rows. 004 and 005 are candidate residential cohorts; 009 is separate relationship evidence. The use-code table also counts other valid use codes.",
+      "review_gate": "G1",
+      "example": "004",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_use_code.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "row_count",
+      "label": "Source row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Logical CSV data records in the stated file or profile cohort, excluding its header.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count logical records, including quoted multiline content as one record. A file-level row count includes quarantined records; a field-control count applies only to its declared cohort. Never interpret this as dwelling units or buildings.",
+      "review_gate": "G1",
+      "example": "Two condo source rows are two records, not proof of two buildings.",
+      "allowed_values": null,
+      "wiki": "docs/fields/row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "candidate_row_count",
+      "label": "Condo/cooperative candidate row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows passing structural/key metadata checks with normalized DOR_UC 004 or 005.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Add condo_row_count and cooperative_row_count. Retain missing physical attributes and flagged duplicate keys for explicit later review; these are candidates before deduplication or building resolution.",
+      "review_gate": "G1",
+      "example": "004 plus 005, excluding 009.",
+      "allowed_values": null,
+      "wiki": "docs/fields/candidate_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "excluded_row_count",
+      "label": "Other-use row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Structurally valid source rows with use codes outside 004/005.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count every valid noncandidate use, including 009. Exclusion from the residential candidate count is not proof there are no miscoded condo/cooperative records.",
+      "review_gate": "G1",
+      "example": "A valid 009 row is excluded from candidates but counted separately as common-area evidence.",
+      "allowed_values": null,
+      "wiki": "docs/fields/excluded_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "quarantined_row_count",
+      "label": "Quarantined source row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows that cannot enter the candidate/other-use partition because of structural or key metadata problems.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count each affected row once even when several checks fail: wrong row width, county, year, FILE_T, submission ID, missing parcel ID or invalid land-use code. Field-level missing features do not quarantine the entire risk.",
+      "review_gate": "G1",
+      "example": "One row with wrong county and year contributes one quarantined row.",
+      "allowed_values": null,
+      "wiki": "docs/fields/quarantined_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "condo_row_count",
+      "label": "Condominium candidate rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Valid source-row candidates with normalized DOR_UC 004.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count selected source records, retaining flagged duplicates. This is not a confirmed physical-building or dwelling-unit count.",
+      "review_gate": "G1",
+      "example": "004 contributes to this count; 005 does not.",
+      "allowed_values": null,
+      "wiki": "docs/fields/condo_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "cooperative_row_count",
+      "label": "Cooperative candidate rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Valid source-row candidates with normalized DOR_UC 005.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count records under the cooperative use code. A cooperative parcel can represent multiple units; do not replace unit count with this count.",
+      "review_gate": "G1",
+      "example": "One cooperative record can report more than one dwelling unit.",
+      "allowed_values": null,
+      "wiki": "docs/fields/cooperative_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "common_area_row_count",
+      "label": "Common-area source rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Valid source rows with normalized DOR_UC 009.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count separately for relationship review. These rows are already part of excluded_row_count and must not be added to candidate rows or partition totals a second time.",
+      "review_gate": "G1",
+      "example": "009 is supplemental relationship evidence, not automatically a dwelling unit.",
+      "allowed_values": null,
+      "wiki": "docs/fields/common_area_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "row_width_error_count",
+      "label": "CSV width-error rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose number of parsed fields differs from the source header.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Quarantine the row; count the check once. Logical CSV parsing supports quoted delimiters and multiline values.",
+      "review_gate": "G1",
+      "example": "A short row is quarantined rather than padded with assumed blanks.",
+      "allowed_values": null,
+      "wiki": "docs/fields/row_width_error_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "county_mismatch_count",
+      "label": "County-mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose CO_NO does not match the selected source county.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compare trimmed strings to the DOR code; missing values also fail. Quarantine the row.",
+      "review_gate": "G1",
+      "example": "CO_NO 12 in the Alachua 11 source fails.",
+      "allowed_values": null,
+      "wiki": "docs/fields/county_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "year_mismatch_count",
+      "label": "Assessment-year mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose ASMNT_YR does not match the selected assessment year.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Require 2026 for this run. Missing or different years are quarantined; no silent mixed-year records.",
+      "review_gate": "G1",
+      "example": "A 2025 record fails the 2026 check.",
+      "allowed_values": null,
+      "wiki": "docs/fields/year_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "file_type_mismatch_count",
+      "label": "Real-property type mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose FILE_T is not R.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "FILE_T denotes real property, not Final/Preliminary stage. The stage is established by source metadata. Missing or non-R values are quarantined.",
+      "review_gate": "G1",
+      "example": "FILE_T=F is invalid here even in a Final archive.",
+      "allowed_values": null,
+      "wiki": "docs/fields/file_type_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "missing_parcel_id_count",
+      "label": "Missing parcel-ID rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows with empty or whitespace-only PARCEL_ID.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Preserve nonblank identifiers as strings with leading zeros; quarantine a missing identifier rather than create one.",
+      "review_gate": "G1",
+      "example": "0001 and 1 remain distinct nonblank source identifiers.",
+      "allowed_values": null,
+      "wiki": "docs/fields/missing_parcel_id_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "invalid_use_code_count",
+      "label": "Invalid land-use-code rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose DOR_UC cannot be safely normalized to a code from 000 through 099.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Accept one to three ASCII digits after trimming, require numeric range 0-99, and pad to three digits. Reject blanks, decimal strings, negatives and excess digits; do not guess a use.",
+      "review_gate": "G1",
+      "example": "4 normalizes to 004; 4.0 is rejected.",
+      "allowed_values": null,
+      "wiki": "docs/fields/invalid_use_code_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "submission_mismatch_count",
+      "label": "Submission-ID mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose RS_ID differs from the acquired file submission observation or is missing.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compare every row with the acquisition manifest value. A mismatch is quarantined and must be reviewed as a potentially mixed submission.",
+      "review_gate": "G1",
+      "example": "One file with two distinct nonblank RS_ID values raises a mismatch.",
+      "allowed_values": null,
+      "wiki": "docs/fields/submission_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "duplicate_key_count",
+      "label": "Repeated parcel-key groups",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Distinct parcel IDs repeated among structurally valid rows in one county/year source.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compare trimmed parcel-ID strings without removing punctuation or leading zeros. Count each repeated key once. Flag for group review; do not automatically discard any copy.",
+      "review_gate": "G1",
+      "example": "A key occurring three times contributes one duplicate key group.",
+      "allowed_values": null,
+      "wiki": "docs/fields/duplicate_key_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "duplicate_extra_row_count",
+      "label": "Extra repeated-key rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Occurrences beyond the first for repeated parcel keys in one county/year source.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Increment for each later occurrence. Retain all source rows and candidate controls until the group is reviewed.",
+      "review_gate": "G1",
+      "example": "A key occurring three times contributes two extra occurrences.",
+      "allowed_values": null,
+      "wiki": "docs/fields/duplicate_extra_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "normalized_use_code_count",
+      "label": "Normalized land-use-code rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose raw DOR_UC differs from its accepted normalized three-digit string.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count trimming or zero-padding changes; preserve original bytes in the source archive. Rejected codes do not count as successful normalization.",
+      "review_gate": "G1",
+      "example": "Raw 4 becomes 004 and increments this diagnostic.",
+      "allowed_values": null,
+      "wiki": "docs/fields/normalized_use_code_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "missing_value_count",
+      "label": "Missing profiled values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Blank or whitespace-only values in a specified source column and cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count missing separately from zero and invalid values. A missing optional second address line is a completeness observation, not necessarily a defect.",
+      "review_gate": "G1",
+      "example": "Empty NO_RES_UNTS is missing; 0 is a reported zero.",
+      "allowed_values": null,
+      "wiki": "docs/fields/missing_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "invalid_value_count",
+      "label": "Invalid profiled values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Nonblank values failing the stated column validation rule.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Use nonnegative numeric syntax for value/area; nonnegative integer syntax for units; four-digit year from 1 through assessment year; construction class 1-5; five-digit ZIP excluding 00000. Text address fields only check nonblankness. Record invalid source values externally without inventing replacements.",
+      "review_gate": "G1",
+      "example": "A future construction year is flagged for review, not replaced with the assessment year.",
+      "allowed_values": null,
+      "wiki": "docs/fields/invalid_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_count",
+      "label": "Valid profiled values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Nonblank values passing the stated source-column validation rule.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "For each field cohort, missing + invalid + valid must equal row_count. Format validity does not verify physical accuracy or completeness.",
+      "review_gate": "G1",
+      "example": "A five-digit ZIP passes syntax checking without proving the address location.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "zero_value_count",
+      "label": "Reported zero values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Nonblank numeric zero strings among profiled values.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count source zero independently of validity. Zero units/value/area can pass numeric syntax; zero construction/year values fail their semantic rules. Never convert a blank to zero.",
+      "review_gate": "G1",
+      "example": "A year of 0000 is both a reported zero and an invalid construction year.",
+      "allowed_values": null,
+      "wiki": "docs/fields/zero_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_sum",
+      "label": "Valid source-value sum",
+      "group": "source_quality",
+      "type": "decimal string|null",
+      "definition": "Exact sum of valid numeric values for NO_RES_UNTS, JV or TOT_LVG_AREA in the specified cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Sum with decimal arithmetic, before building resolution or duplicate decisions. Report missing/invalid coverage beside it. Null if the field is not summable or no valid value exists; an actual zero sum remains zero. This is a source control, not a replacement-cost or verified exposure total.",
+      "review_gate": "G1",
+      "example": "Valid JV 100000 plus 200000 gives 300000; a third missing value is separately disclosed.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_sum.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_min",
+      "label": "Minimum valid source value",
+      "group": "source_quality",
+      "type": "decimal string|null",
+      "definition": "Smallest valid numeric value in the declared profile cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compute over valid numeric/year values only; null when no valid numeric value exists. Preserve the source-field units.",
+      "review_gate": "G1",
+      "example": "No valid year values yields null, not zero.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_min.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_max",
+      "label": "Maximum valid source value",
+      "group": "source_quality",
+      "type": "decimal string|null",
+      "definition": "Largest valid numeric value in the declared profile cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compute over valid numeric/year values only; flag outliers through human review rather than capping them. Preserve source-field units.",
+      "review_gate": "G1",
+      "example": "A large reported unit count remains visible for building-scope review.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_max.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "row_number",
+      "label": "Private logical record locator",
+      "group": "source_quality",
+      "type": "integer",
+      "definition": "Logical CSV record number in a private exception log, with the header numbered one.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "External quality-run directory; county/year/stage exception JSONL and matching source manifest",
+      "derivation": "Count CSV records rather than physical lines; a quoted multiline record consumes one number. Combine with the source hash and member from the county control. Keep this locator outside public reports.",
+      "review_gate": "G1",
+      "example": "The first data record is 2, even if a later address spans several physical lines.",
+      "allowed_values": null,
+      "wiki": "docs/fields/row_number.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "parcel_id",
+      "label": "Private source parcel identifier",
+      "group": "source_quality",
+      "type": "string|null",
+      "definition": "A single source PARCEL_ID carried only in private source exception records.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "External quality-run directory; county/year/stage exception JSONL and matching source manifest",
+      "derivation": "Trim surrounding whitespace only; preserve leading zeros and punctuation. Null for an unparseable-width record. County, year and source archive come from the exception filename and matching manifest. Never publish these records in Git.",
+      "review_gate": "G1",
+      "example": "0001 remains distinct from 1.",
+      "allowed_values": null,
+      "wiki": "docs/fields/parcel_id.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "reason",
+      "label": "Private exception reason",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Machine-readable explanation for a row or field exception in external evidence storage.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "External quality-run directory; county/year/stage exception JSONL and matching source manifest",
+      "derivation": "Emit a structural/key mismatch, duplicate_parcel_key_requires_group_review or invalid_field_value as applicable. One row may have multiple reason entries; do not count exception-log lines as distinct affected records. For invalid_field_value, source_column identifies the affected field. Missing values are counted in field profiles without individual exception entries.",
+      "review_gate": "G1",
+      "example": "One row with both a county and year mismatch has two log entries and one quarantined-row count.",
+      "allowed_values": null,
+      "wiki": "docs/fields/reason.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
     }
   ]
 }

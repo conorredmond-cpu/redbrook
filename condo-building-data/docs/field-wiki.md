@@ -1,6 +1,6 @@
 # Field wiki
 
-Every defined business, source-inventory and shared audit field has an individual wiki. Field implementation and production approval are separate; no building has been assessed.
+Every business, source-control and audit field has an individual wiki. Computed controls and human gate approvals are distinct. No building has been assessed.
 
 ## Identity
 
@@ -123,4 +123,39 @@ Every defined business, source-inventory and shared audit field has an individua
 | [Source file bytes](fields/source_file_bytes.md) | Publisher-listed archive length in bytes. |
 | [Publisher modification time](fields/source_modified_at.md) | Modification time reported by the directory. |
 | [Acquisition status](fields/acquisition_status.md) | Outcome of downloading and checking the selected source archive. |
-| [Source validation summary](fields/validation_summary.md) | Specific checks completed and their limits, or an acquisition error. |
+| [Source validation summary](fields/validation_summary.md) | Specific completed acquisition or full-row checks and their limits, or a source-scan error. |
+
+## Source Quality
+
+| Field | Definition |
+| --- | --- |
+| [Full-row scan status](fields/qa_status.md) | Whether the acquired archive was fully scanned or the scan failed. |
+| [Profiled source column](fields/source_column.md) | Exact NAL column whose source values are summarized. |
+| [Source-control land-use cohort](fields/source_use_code.md) | Normalized three-digit DOR use code for an aggregate source-control cohort. |
+| [Source row count](fields/row_count.md) | Logical CSV data records in the stated file or profile cohort, excluding its header. |
+| [Condo/cooperative candidate row count](fields/candidate_row_count.md) | Rows passing structural/key metadata checks with normalized DOR_UC 004 or 005. |
+| [Other-use row count](fields/excluded_row_count.md) | Structurally valid source rows with use codes outside 004/005. |
+| [Quarantined source row count](fields/quarantined_row_count.md) | Rows that cannot enter the candidate/other-use partition because of structural or key metadata problems. |
+| [Condominium candidate rows](fields/condo_row_count.md) | Valid source-row candidates with normalized DOR_UC 004. |
+| [Cooperative candidate rows](fields/cooperative_row_count.md) | Valid source-row candidates with normalized DOR_UC 005. |
+| [Common-area source rows](fields/common_area_row_count.md) | Valid source rows with normalized DOR_UC 009. |
+| [CSV width-error rows](fields/row_width_error_count.md) | Rows whose number of parsed fields differs from the source header. |
+| [County-mismatch rows](fields/county_mismatch_count.md) | Rows whose CO_NO does not match the selected source county. |
+| [Assessment-year mismatch rows](fields/year_mismatch_count.md) | Rows whose ASMNT_YR does not match the selected assessment year. |
+| [Real-property type mismatch rows](fields/file_type_mismatch_count.md) | Rows whose FILE_T is not R. |
+| [Missing parcel-ID rows](fields/missing_parcel_id_count.md) | Rows with empty or whitespace-only PARCEL_ID. |
+| [Invalid land-use-code rows](fields/invalid_use_code_count.md) | Rows whose DOR_UC cannot be safely normalized to a code from 000 through 099. |
+| [Submission-ID mismatch rows](fields/submission_mismatch_count.md) | Rows whose RS_ID differs from the acquired file submission observation or is missing. |
+| [Repeated parcel-key groups](fields/duplicate_key_count.md) | Distinct parcel IDs repeated among structurally valid rows in one county/year source. |
+| [Extra repeated-key rows](fields/duplicate_extra_row_count.md) | Occurrences beyond the first for repeated parcel keys in one county/year source. |
+| [Normalized land-use-code rows](fields/normalized_use_code_count.md) | Rows whose raw DOR_UC differs from its accepted normalized three-digit string. |
+| [Missing profiled values](fields/missing_value_count.md) | Blank or whitespace-only values in a specified source column and cohort. |
+| [Invalid profiled values](fields/invalid_value_count.md) | Nonblank values failing the stated column validation rule. |
+| [Valid profiled values](fields/valid_value_count.md) | Nonblank values passing the stated source-column validation rule. |
+| [Reported zero values](fields/zero_value_count.md) | Nonblank numeric zero strings among profiled values. |
+| [Valid source-value sum](fields/valid_value_sum.md) | Exact sum of valid numeric values for NO_RES_UNTS, JV or TOT_LVG_AREA in the specified cohort. |
+| [Minimum valid source value](fields/valid_value_min.md) | Smallest valid numeric value in the declared profile cohort. |
+| [Maximum valid source value](fields/valid_value_max.md) | Largest valid numeric value in the declared profile cohort. |
+| [Private logical record locator](fields/row_number.md) | Logical CSV record number in a private exception log, with the header numbered one. |
+| [Private source parcel identifier](fields/parcel_id.md) | A single source PARCEL_ID carried only in private source exception records. |
+| [Private exception reason](fields/reason.md) | Machine-readable explanation for a row or field exception in external evidence storage. |

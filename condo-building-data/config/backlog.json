@@ -1,0 +1,146 @@
+{
+  "linear_project_id": null,
+  "items": [
+    {
+      "key": "S01",
+      "title": "Inventory 2025 Final NAL for all 67 counties",
+      "depends_on": [],
+      "acceptance": "Selected Final revisions or explicit gaps; year/stage evidence and public coverage limitations recorded.",
+      "gate": "G1",
+      "status": "not_started"
+    },
+    {
+      "key": "S02",
+      "title": "Acquire selected files and register evidence",
+      "depends_on": [
+        "S01"
+      ],
+      "acceptance": "External files hashed; versions and source locators retained; no raw property data in Git.",
+      "gate": "G1",
+      "status": "not_started"
+    },
+    {
+      "key": "S03",
+      "title": "Verify condo/cooperative inclusion and reconcile county controls",
+      "depends_on": [
+        "S02"
+      ],
+      "acceptance": "004/005 tested, 009 relationship treatment explicit, coding gaps reviewed; G1 approved.",
+      "gate": "G1",
+      "status": "not_started"
+    },
+    {
+      "key": "S04",
+      "title": "Implement annual parcel import and deduplication",
+      "depends_on": [
+        "S03"
+      ],
+      "acceptance": "Year/stage constraints and row accounting pass; source rows and duplicate/revision dispositions preserved.",
+      "gate": "G1",
+      "status": "not_started"
+    },
+    {
+      "key": "S05",
+      "title": "Implement address normalization and requested ID candidates",
+      "depends_on": [
+        "S04"
+      ],
+      "acceptance": "Unit tokens removed across both lines; raw strings/ZIPs retained; ambiguous building tokens and collisions queued.",
+      "gate": "G2",
+      "status": "not_started"
+    },
+    {
+      "key": "S06",
+      "title": "Resolve building geometry and parcel-building relationships",
+      "depends_on": [
+        "S05"
+      ],
+      "acceptance": "Calibration covers overlapping condo polygons and multi-building parcels; no assumed one-parcel-one-building rule.",
+      "gate": "G2",
+      "status": "not_started"
+    },
+    {
+      "key": "S07",
+      "title": "Build and reconcile requested building aggregates",
+      "depends_on": [
+        "S06"
+      ],
+      "acceptance": "Units/value/area conserved; averages use matched populations; conflicts/missingness disclosed; G2 approved.",
+      "gate": "G2",
+      "status": "not_started"
+    },
+    {
+      "key": "S08",
+      "title": "Establish coordinates, quality and jurisdiction",
+      "depends_on": [
+        "S06"
+      ],
+      "acceptance": "Points linked to geometry; uncertain geocodes/boundaries reviewed; datum and source dates retained.",
+      "gate": "G3",
+      "status": "not_started"
+    },
+    {
+      "key": "S09",
+      "title": "Define exposure, Wind Region and wind-reference workflow",
+      "depends_on": [
+        "S08"
+      ],
+      "acceptance": "Exposure method and region priority approved; edition/risk/standard/speed basis separate; local requirements addressed.",
+      "gate": "G3",
+      "status": "not_started"
+    },
+    {
+      "key": "S10",
+      "title": "Capture wind reports and opening statements",
+      "depends_on": [
+        "S09"
+      ],
+      "acceptance": "Saved evidence includes inputs, report dates, scoped statements/conditions; G3 approved.",
+      "gate": "G3",
+      "status": "not_started"
+    },
+    {
+      "key": "S11",
+      "title": "Collect permit-era and alteration evidence",
+      "depends_on": [
+        "S07",
+        "S08"
+      ],
+      "acceptance": "Construction/alteration scopes and applicable dates distinguished; effective-year shortcuts prohibited.",
+      "gate": "G4",
+      "status": "not_started"
+    },
+    {
+      "key": "S12",
+      "title": "Approve feature and opening-protection rule tables",
+      "depends_on": [
+        "S10",
+        "S11"
+      ],
+      "acceptance": "Cited decision tables for all 12 fields; unresolved cases return unknown; code reviewer signs G4.",
+      "gate": "G4",
+      "status": "not_started"
+    },
+    {
+      "key": "S13",
+      "title": "Build observed and base code-floor tables",
+      "depends_on": [
+        "S12"
+      ],
+      "acceptance": "Requirements, assumptions, installed protection and carrier credits separated; every value has lineage and wiki.",
+      "gate": "G4",
+      "status": "not_started"
+    },
+    {
+      "key": "S14",
+      "title": "Complete independent QA and reproducible release",
+      "depends_on": [
+        "S07",
+        "S13"
+      ],
+      "acceptance": "Stratified checks, coverage, reconciliation, hashes, approved gates and limitations recorded; G5 signed.",
+      "gate": "G5",
+      "status": "not_started"
+    }
+  ]
+}

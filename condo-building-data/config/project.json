@@ -1,0 +1,43 @@
+{
+  "project": "Florida condominium and cooperative building data",
+  "assessment_year": 2025,
+  "roll_stage": "F",
+  "expected_counties": 67,
+  "inclusion_use_codes": [
+    "004",
+    "005"
+  ],
+  "supporting_use_codes": [
+    "009"
+  ],
+  "reference_code": "FBC 2023 (8th edition)",
+  "reference_standard": "ASCE 7-22",
+  "wind_regions": [
+    "HVHZ",
+    "WBDR",
+    "None",
+    "Unknown"
+  ],
+  "evidence_statuses": [
+    "verified",
+    "explicit carrier rule",
+    "code-based assumption",
+    "unknown"
+  ],
+  "contexts": [
+    "observed",
+    "reference_2023",
+    "base_code_floor"
+  ],
+  "default_risk_category": null,
+  "likely_scenario_enabled": false,
+  "source_files_acquired": 0,
+  "buildings_assessed": 0,
+  "gates": {
+    "G1": "pending",
+    "G2": "pending",
+    "G3": "pending",
+    "G4": "pending",
+    "G5": "pending"
+  }
+}

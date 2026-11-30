@@ -1,0 +1,110 @@
+{
+  "reviewed_on": "2026-11-29",
+  "sources": [
+    {
+      "id": "DOR_GUIDE_2025",
+      "title": "2025 public NAL, SDF and NAP user guide",
+      "url": "https://floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/User%20Guides/2025%20Users%20guide%20and%20quick%20reference/2025_NAL_SDF_NAP_Users_Guide.pdf",
+      "status": "reference_reviewed",
+      "locator": "NAL section; public-file field numbers, not submission-layout positions"
+    },
+    {
+      "id": "DOR_STANDARDS_2025",
+      "title": "2025 final assessment-roll submission standards",
+      "url": "https://floridarevenue.com/property/Documents/2025FINALCompSubmStd.pdf",
+      "status": "reference_reviewed",
+      "locator": "Addenda D and E: county and use codes"
+    },
+    {
+      "id": "DOR_PORTAL",
+      "title": "DOR assessment-roll and GIS data portal",
+      "url": "https://www.floridarevenue.com/property/Pages/DataPortal_RequestAssessmentRollGISData.aspx",
+      "status": "reference_reviewed",
+      "locator": "Download/request instructions and vintage limitations"
+    },
+    {
+      "id": "DOR_REQUEST",
+      "title": "DOR public-record request route",
+      "url": "https://floridarevenue.com/property/Pages/Public_Record_Request.aspx",
+      "status": "acquisition_route",
+      "locator": "Prior-year 2025 Final NAL, all counties; no request submitted"
+    },
+    {
+      "id": "FBC_ASCE_2023",
+      "title": "FBC 2023 changes from ASCE 7-22",
+      "url": "https://www.floridabuilding.org/fbc/thecode/2023_Code_Development/2023_Code_Resources/ASCE-7-22_Wind_Loads_Fact_Sheet.pdf",
+      "status": "reference_reviewed",
+      "locator": "June 2024 fact sheet, pages 1-3; reference framework only"
+    },
+    {
+      "id": "ASCE_TOOL",
+      "title": "ASCE Hazard Tool documentation",
+      "url": "https://www.asce.org/publications-and-news/asce-hazard-tool/about/",
+      "status": "reference_reviewed",
+      "locator": "Site-specific wind reports; no building reports acquired"
+    },
+    {
+      "id": "COUNTY_GIS",
+      "title": "County parcel and building GIS sources",
+      "url": null,
+      "status": "to_select",
+      "locator": "Select exact county layers, attributes, dates and coordinate systems at Stage 1"
+    },
+    {
+      "id": "COUNTY_PROPERTY",
+      "title": "County property-appraiser building records",
+      "url": null,
+      "status": "to_select",
+      "locator": "Select building-level records; retain exact record/page identifiers"
+    },
+    {
+      "id": "PERMIT_RECORD",
+      "title": "Jurisdiction permit and approved-plan records",
+      "url": null,
+      "status": "to_select",
+      "locator": "Permit, scope, date, code edition and approved design notes"
+    },
+    {
+      "id": "CODE_TEXT",
+      "title": "Applicable Florida code and local amendments",
+      "url": null,
+      "status": "to_select",
+      "locator": "Exact permit-era and 2023 sections, effective dates, supplements and local applicability; Gate 4 required"
+    },
+    {
+      "id": "LAND_COVER",
+      "title": "Exposure classification evidence",
+      "url": null,
+      "status": "to_select",
+      "locator": "Dated aerial imagery/land cover, upwind distance and direction rules; select at Gate 3"
+    },
+    {
+      "id": "ICC_EXPOSURE",
+      "title": "ICC ASCE 7-22 wind-load training reference",
+      "url": "https://www.iccsafe.org/wp-content/uploads/DemystifyingLoads_24IBC_ASCE7-22_EC-85122-Part2.pdf",
+      "status": "reference_reviewed",
+      "locator": "Slide 37, ASCE 7 section 26.7: exposure categories B, C and D; terminology only, not Florida applicability approval"
+    },
+    {
+      "id": "CARRIER_RULE",
+      "title": "Carrier-specific rules and credit definitions",
+      "url": null,
+      "status": "deferred",
+      "locator": "Citizens HO-6 is prior research context; current applicable manual and amendments not established here"
+    },
+    {
+      "id": "AIR_MAPPING",
+      "title": "AIR construction-code definitions",
+      "url": null,
+      "status": "to_select",
+      "locator": "Versioned model-specific mapping; do not substitute Marshall construction classes"
+    },
+    {
+      "id": "PROJECT_METHOD",
+      "title": "Redbrook project decisions and derivation methods",
+      "url": null,
+      "status": "project_method",
+      "locator": "docs/decisions.md and docs/implementation-plan.md; these are specifications, not property evidence"
+    }
+  ]
+}

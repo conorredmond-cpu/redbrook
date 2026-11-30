@@ -26,5 +26,6 @@ S01 and S02 are complete for the selected 66 Final archives. The DeSoto Prelimin
 
 - [Implementation scope and acceptance criteria](https://linear.app/redbrookinsurance/document/implementation-scope-and-acceptance-criteria-0b3404e55714)
 - [Field wiki and manual review gates](https://linear.app/redbrookinsurance/document/field-wiki-and-manual-review-gates-414aacc67f36)
+- [G1 source/population evidence and proposed decision](https://linear.app/redbrookinsurance/document/g1-review-2026-sources-and-condocooperative-population-b184a0e9fe0b)
 
 Codex executes research and implementation. Conor is project owner; production reviewer assignments and approvals remain pending.

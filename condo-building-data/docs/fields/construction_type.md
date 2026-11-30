@@ -18,7 +18,7 @@ Reference documents have been identified where marked reviewed. No building valu
 
 ## Derivation
 
-Retain the raw source class and narrative. Resolve contradictory or mixed structure descriptions. The NAL class alone is not an AIR code.
+Retain raw source class and narrative. Reconcile building records, structural plans and listing claims. Exterior finish alone does not prove structural construction; photo-based structural guesses remain research candidates. Resolve mixed structures and contradictions before a versioned AIR mapping.
 
 ## Evidence, missing values and review
 
@@ -35,3 +35,7 @@ Examples are synthetic or methodological, not assessed buildings.
 ## Implementation and history
 
 Method version: 0.1.0. Status: specified, not implemented or production-approved. Initial entry: 2026-11-29. Reviewer and approval date: unassigned/pending. Add the implemented query/rule path, exact input evidence and validation result before production approval; retain revisions in Git.
+
+## 2026-11-30 scope extension
+
+See [imagery, MF and unit evidence rules](../imagery-unit-enrichment.md). Additional source routes: BUILDING_IMAGERY, UNIT_LISTING. Methods remain specified, not production-approved.

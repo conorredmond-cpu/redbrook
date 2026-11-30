@@ -30,3 +30,7 @@ Review every critical identity collision and unsupported rule application. Add a
 ## G1 packet ready for review — 2026-11-29
 
 The [source/population packet](reviews/g1-2026-source-population.md) proposes proceeding with 66 Final counties while retaining DeSoto Preliminary separately. Full-row controls and field missingness are documented. This is a proposed limited-coverage decision; G1 remains pending.
+
+## Imagery, MF and unit review additions — 2026-11-30
+
+Use the [expanded evidence/acceptance table](imagery-unit-enrichment.md#manual-review-and-acceptance). G2 covers image/listing matches, roof/story/material conflicts and building-specific unit-floor rules. G4 covers MF program eligibility, boundary cases at 3/4 and 6/7 stories and counting conventions. G5 covers a later unit/owner release. Review full source evidence and alternatives; preserve candidates and unknowns when support is inadequate. No gate state changes with this scope update.

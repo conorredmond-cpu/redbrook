@@ -38,3 +38,7 @@ Conor identified DeSoto in the 2026P directory. The Preliminary archive is acqui
 ## 2026-11-29: G1 proposal ready, not approved
 
 [Full-row controls and the proposed coverage/inclusion decision](reviews/g1-2026-source-population.md) are ready. Proposed next scope: 66 Final counties, 004/005 candidates retained despite missing features, 009 separate, and DeSoto Preliminary excluded from Final. Source coding completeness remains an explicit limitation. No project-owner signoff has been recorded.
+
+## 2026-11-30: imagery, MF class and future unit/owner records
+
+Conor added imagery and matched unit listings to support research on construction, roof shape/slope and stories; MF I/II/III mapping must follow supported building inputs and a named rule. Unit-numbering conventions will be established per building/tower/wing, preserving original identifiers. A unit/owner database is a later deliverable. [Evidence rules and field specifications](imagery-unit-enrichment.md) retain estimates separately from facts and the code-floor base. This scope expansion is not G1 approval.

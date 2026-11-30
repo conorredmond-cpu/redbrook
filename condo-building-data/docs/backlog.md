@@ -1,6 +1,6 @@
 # Linear implementation backlog
 
-[Open the project](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf). Updated 2026-11-29 (America/Chicago). Six milestones, 14 planned implementation tasks and a DeSoto Final follow-up. Linear tracks live execution; Git preserves scope and crosswalks.
+[Open the project](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf). Updated 2026-11-30 (America/Chicago). Six milestones, 18 implementation/research tasks (including later unit/ownership work) and a DeSoto Final follow-up. Linear tracks live execution; Git preserves scope and crosswalks.
 
 S01 and S02 are complete for the selected 66 Final archives. The DeSoto Preliminary archive is separately retained; S15 tracks the Final-stage gap. S03 full-row validation is complete and in review; see the [G1 decision packet](reviews/g1-2026-source-population.md). All production gates remain pending.
 
@@ -17,15 +17,22 @@ S01 and S02 are complete for the selected 66 Final archives. The DeSoto Prelimin
 | S09 | [RED-98](https://linear.app/redbrookinsurance/issue/RED-98/define-exposure-wind-region-and-wind-reference-workflow) | Define exposure, Wind Region and wind-reference workflow | RED-97 | Exposure method and region priority approved; edition/risk/standard/speed basis separate; local requirements addressed. | G3 |
 | S10 | [RED-99](https://linear.app/redbrookinsurance/issue/RED-99/capture-wind-reports-and-opening-statements) | Capture wind reports and opening statements | RED-98 | Saved evidence includes inputs, report dates, scoped statements/conditions; G3 approved. | G3 |
 | S11 | [RED-100](https://linear.app/redbrookinsurance/issue/RED-100/collect-permit-era-and-alteration-evidence) | Collect permit-era and alteration evidence | RED-96, RED-97 | Construction/alteration scopes and applicable dates distinguished; effective-year shortcuts prohibited. | G4 |
-| S12 | [RED-101](https://linear.app/redbrookinsurance/issue/RED-101/approve-feature-and-opening-protection-rule-tables) | Approve feature and opening-protection rule tables | RED-99, RED-100 | Cited decision tables for all 12 fields; unresolved cases return unknown; code reviewer signs G4. | G4 |
+| S12 | [RED-101](https://linear.app/redbrookinsurance/issue/RED-101/approve-feature-and-opening-protection-rule-tables) | Approve feature and opening-protection rule tables | RED-99, RED-100, RED-106 | Cited decision tables for all 12 fields; unresolved cases return unknown; code reviewer signs G4. | G4 |
 | S13 | [RED-102](https://linear.app/redbrookinsurance/issue/RED-102/build-observed-and-base-code-floor-tables) | Build observed and base code-floor tables | RED-101 | Requirements, assumptions, installed protection and carrier credits separated; every value has lineage and wiki. | G4 |
-| S14 | [RED-103](https://linear.app/redbrookinsurance/issue/RED-103/complete-independent-qa-and-reproducible-release) | Complete independent QA and reproducible release | RED-96, RED-102 | Stratified checks, coverage, reconciliation, hashes, approved gates and limitations recorded; G5 signed. | G5 |
+| S14 | [RED-103](https://linear.app/redbrookinsurance/issue/RED-103/complete-independent-qa-and-reproducible-release) | Complete independent QA and reproducible release | RED-96, RED-102, RED-105, RED-106 | Stratified checks, coverage, reconciliation, hashes, approved gates and limitations recorded; G5 signed. | G5 |
 | S15 | [RED-104](https://linear.app/redbrookinsurance/issue/RED-104/track-desoto-preliminary-until-its-2026-final-nal-is-available) | Track DeSoto Preliminary until its 2026 Final NAL is available | RED-90 | Authoritative Final replacement acquired and validated, or explicit G1 coverage/scope disposition recorded; Preliminary never silently substituted. | G1 |
+| S16 | [RED-105](https://linear.app/redbrookinsurance/issue/RED-105/research-building-imagery-listing-claims-stories-and-roof-geometry) | Research building imagery, listing claims, stories and roof geometry | RED-95 | Building-matched dated evidence packs or explicit gaps; construction/story/roof claims, observations and candidates separated; calibrated G2 method and full source/field coverage. | G2 |
+| S17 | [RED-106](https://linear.app/redbrookinsurance/issue/RED-106/validate-mf-building-classification-rules-and-supported-inputs) | Validate MF building classification rules and supported inputs | RED-105 | Named rule/edition, form, physical-building unit count and story convention approved; MF thresholds and exceptions reviewed; uncertain inputs do not create adopted classes. | G4 |
+| S18 | [RED-107](https://linear.app/redbrookinsurance/issue/RED-107/build-unit-register-and-validate-building-specific-floor-numbering) | Build unit register and validate building-specific floor numbering | RED-94, RED-95, RED-105 | Future extension: preserved unit aliases/identifiers, tower-specific floor rules, held-out calibration, exceptions and marketing/physical-floor separation; G2 method approval. | G2 |
+| S19 | [RED-108](https://linear.app/redbrookinsurance/issue/RED-108/plan-later-private-unit-to-owner-register-and-ownership-history) | Plan later private unit-to-owner register and ownership history | RED-107 | Later phase: source-dated unit-party roles/history, cooperative distinctions, private storage, identity review and coverage reporting; no current owner collection or outreach. | G5 |
+
+[Imagery, MF and future unit/ownership scope](imagery-unit-enrichment.md). S18/S19 are subsequent deliverables and do not block the first building/code-floor release.
 
 ## Project documents
 
 - [Implementation scope and acceptance criteria](https://linear.app/redbrookinsurance/document/implementation-scope-and-acceptance-criteria-0b3404e55714)
 - [Field wiki and manual review gates](https://linear.app/redbrookinsurance/document/field-wiki-and-manual-review-gates-414aacc67f36)
 - [G1 source/population evidence and proposed decision](https://linear.app/redbrookinsurance/document/g1-review-2026-sources-and-condocooperative-population-b184a0e9fe0b)
+- [Building imagery, MF classification and future unit records](https://linear.app/redbrookinsurance/document/building-imagery-mf-classification-and-future-unit-records-6b872419813a)
 
 Codex executes research and implementation. Conor is project owner; production reviewer assignments and approvals remain pending.

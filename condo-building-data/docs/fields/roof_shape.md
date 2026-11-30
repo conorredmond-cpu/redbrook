@@ -18,7 +18,7 @@ Reference documents have been identified where marked reviewed. No building valu
 
 ## Derivation
 
-Keep observed and base contexts separate. Use verified evidence where available; derive a minimum only from applicable approved rules. Unsupported categories remain unknown; no universal post-2002 default.
+Keep whole-roof observations, research candidates and code-floor assumptions separate. Use matched imagery/plans/inspections with mixed-roof proportions where required. A shape label does not establish pitch or carrier credit. Unsupported categories remain unknown; no universal post-2002 default.
 
 ## Evidence, missing values and review
 
@@ -35,3 +35,7 @@ Examples are synthetic or methodological, not assessed buildings.
 ## Implementation and history
 
 Method version: 0.1.0. Status: specified, not implemented or production-approved. Initial entry: 2026-11-29. Reviewer and approval date: unassigned/pending. Add the implemented query/rule path, exact input evidence and validation result before production approval; retain revisions in Git.
+
+## 2026-11-30 scope extension
+
+See [imagery, MF and unit evidence rules](../imagery-unit-enrichment.md). Additional source routes: BUILDING_IMAGERY, UNIT_LISTING. Methods remain specified, not production-approved.

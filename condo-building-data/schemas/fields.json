@@ -379,16 +379,18 @@
       "source_ids": [
         "DOR_GUIDE_2026",
         "COUNTY_PROPERTY",
-        "PERMIT_RECORD"
+        "PERMIT_RECORD",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
       ],
       "source_locator": "CONST_CLASS, field 47, and actual building descriptions",
-      "derivation": "Retain the raw source class and narrative. Resolve contradictory or mixed structure descriptions. The NAL class alone is not an AIR code.",
+      "derivation": "Retain raw source class and narrative. Reconcile building records, structural plans and listing claims. Exterior finish alone does not prove structural construction; photo-based structural guesses remain research candidates. Resolve mixed structures and contradictions before a versioned AIR mapping.",
       "review_gate": "G2",
       "example": "A masonry description must establish structural relevance before any model classification.",
       "allowed_values": null,
       "wiki": "docs/fields/construction_type.md",
       "implementation_status": "specified_not_implemented",
-      "method_version": "0.1.0"
+      "method_version": "imagery-units-scope-0.1.0"
     },
     {
       "id": "air_construction_code",
@@ -416,16 +418,19 @@
       "definition": "Number of stories for the individual building, with counting convention.",
       "source_ids": [
         "COUNTY_PROPERTY",
-        "PERMIT_RECORD"
+        "PERMIT_RECORD",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "CONDO_PLAN"
       ],
       "source_locator": "Building card or approved elevation plans",
-      "derivation": "Resolve above/below-grade and parking-level conventions before carrier class mapping. Do not derive stories from unit count.",
+      "derivation": "Resolve above/below-grade, parking/podium, mezzanine and rooftop conventions in story_count_basis before carrier mapping. Use matched building records, full elevations and explicit building-story claims; unit floor/internal levels and unit count do not establish building stories. Incomplete views remain candidates or unknown.",
       "review_gate": "G2",
       "example": "A 20-unit parcel does not establish the number of stories.",
       "allowed_values": null,
       "wiki": "docs/fields/stories.md",
       "implementation_status": "specified_not_implemented",
-      "method_version": "0.1.0"
+      "method_version": "imagery-units-scope-0.1.0"
     },
     {
       "id": "building_height",
@@ -453,10 +458,13 @@
       "type": "string|null",
       "definition": "MF I, II or III classification under a named program rule.",
       "source_ids": [
-        "CARRIER_RULE"
+        "CARRIER_RULE",
+        "CITIZENS_MF_REFERENCE",
+        "CITIZENS_MF_JOB_AID",
+        "CITIZENS_JULY2026_BULLETIN"
       ],
       "source_locator": "Versioned height/story and occupancy definitions",
-      "derivation": "Statewide population includes low-, mid- and high-rise condos/cooperatives. Classify only after relevant program definitions are verified; do not exclude unknown classes.",
+      "derivation": "Classify the individual building under multifamily_class_rule using supported building_form, unit_count and stories with story_count_basis. The reviewed Citizens reference has eligible 5+ unit bands MF I <=3, MF II 4-6, MF III >=7 stories; townhouse/rowhouse and 1-4-unit cases require separate treatment. Current rule approval is pending. Unknown inputs or visual estimates yield an unknown adopted class and, if useful, a separate candidate.",
       "review_gate": "G4",
       "example": "Unknown program definition -> unknown MF class.",
       "allowed_values": [
@@ -467,7 +475,7 @@
       ],
       "wiki": "docs/fields/multifamily_class.md",
       "implementation_status": "specified_not_implemented",
-      "method_version": "0.1.0"
+      "method_version": "imagery-units-scope-0.1.0"
     },
     {
       "id": "latitude",
@@ -994,16 +1002,18 @@
       "source_ids": [
         "PERMIT_RECORD",
         "COUNTY_PROPERTY",
-        "CODE_TEXT"
+        "CODE_TEXT",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
       ],
       "source_locator": "Building-specific evidence and approved component rule",
-      "derivation": "Keep observed and base contexts separate. Use verified evidence where available; derive a minimum only from applicable approved rules. Unsupported categories remain unknown; no universal post-2002 default.",
+      "derivation": "Keep whole-roof observations, research candidates and code-floor assumptions separate. Use matched imagery/plans/inspections with mixed-roof proportions where required. A shape label does not establish pitch or carrier credit. Unsupported categories remain unknown; no universal post-2002 default.",
       "review_gate": "G4",
       "example": "A mixed hip/gable roof requires proportions before a carrier shape category is assigned.",
       "allowed_values": null,
       "wiki": "docs/fields/roof_shape.md",
       "implementation_status": "specified_not_implemented",
-      "method_version": "0.1.0"
+      "method_version": "imagery-units-scope-0.1.0"
     },
     {
       "id": "roof_to_wall_attachment",
@@ -1108,13 +1118,13 @@
         "PROJECT_METHOD"
       ],
       "source_locator": "Acquisition, derivation or review event; see data model",
-      "derivation": "Use observed, reference_2023 or base_code_floor. Likely is reserved for a later release.",
+      "derivation": "Use observed, reference_2023, base_code_floor or research_candidate. research_candidate retains estimates for review without populating adopted facts or enabling the later likely scenario.",
       "review_gate": "G5",
       "example": "observed",
       "allowed_values": null,
       "wiki": "docs/fields/context.md",
       "implementation_status": "specified_not_implemented",
-      "method_version": "0.1.0"
+      "method_version": "imagery-units-scope-0.1.0"
     },
     {
       "id": "value",
@@ -1162,13 +1172,13 @@
         "PROJECT_METHOD"
       ],
       "source_locator": "Acquisition, derivation or review event; see data model",
-      "derivation": "Use source-reported, normalized, calculated, spatial, code-rule or manual-reviewed; preserve evidence status separately.",
+      "derivation": "Use source-reported, normalized, calculated, spatial, code-rule, manual-reviewed, visual-observation, visual-inference or numbering-rule. Preserve evidence status and input limitations separately.",
       "review_gate": "G5",
       "example": "calculated",
       "allowed_values": null,
       "wiki": "docs/fields/derivation_type.md",
       "implementation_status": "specified_not_implemented",
-      "method_version": "0.1.0"
+      "method_version": "imagery-units-scope-0.1.0"
     },
     {
       "id": "source_ids",
@@ -2151,6 +2161,375 @@
       "wiki": "docs/fields/reason.md",
       "implementation_status": "implemented_pending_gate",
       "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "roof_slope",
+      "label": "Roof slope",
+      "group": "building",
+      "type": "number|null",
+      "definition": "Supported roof pitch for the identified roof segment, expressed as rise per 12 horizontal units.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "BUILDING_IMAGERY"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Use plans, inspection or calibrated measurement. Numeric 4 means 4:12. Preserve segment scope in source_subject_scope; mixed roofs need separate observations, not one invented average. Unmeasured visual estimates go in candidate_value with the adopted value unknown.",
+      "review_gate": "G2",
+      "example": "4 = 4:12, only if the measurement and roof segment are supported.",
+      "allowed_values": null,
+      "wiki": "docs/fields/roof_slope.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "story_count_basis",
+      "label": "Story-count convention",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Explicit convention used to count a building's stories.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "CARRIER_RULE"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Record treatment of above/below-grade levels, parking/podium, mezzanine and rooftop structures and the applicable program rule. Keep residential floors and carrier story counts distinct where conventions differ.",
+      "review_gate": "G2",
+      "example": "Seven visible levels with two parking levels requires a stated counting convention.",
+      "allowed_values": null,
+      "wiki": "docs/fields/story_count_basis.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "building_form",
+      "label": "Building form",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Supported physical form, such as apartment-style, townhouse or rowhouse.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Use building-specific plans/records and appropriate imagery. Do not infer physical form from condominium ownership or association name. Resolve this input before applying program exceptions.",
+      "review_gate": "G2",
+      "example": "A condominium ownership label does not decide townhouse table treatment.",
+      "allowed_values": null,
+      "wiki": "docs/fields/building_form.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "multifamily_class_rule",
+      "label": "MF classification rule reference",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Named program, manual/rule, version and applicability used for MF class.",
+      "source_ids": [
+        "CITIZENS_MF_REFERENCE",
+        "CARRIER_RULE"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Reference the approved rule and effective edition plus unit-count, building-form and story input records. The reviewed Citizens reference uses 5+ eligible units and story bands <=3, 4-6, >=7; current applicability and exceptions remain subject to G4.",
+      "review_gate": "G4",
+      "example": "Citizens PRM Rule 304.C.2 plus documented townhouse exception review.",
+      "allowed_values": null,
+      "wiki": "docs/fields/multifamily_class_rule.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "source_capture_date",
+      "label": "Image capture or claim publication date",
+      "group": "research",
+      "type": "date|null",
+      "definition": "Known capture/publication date of the specific image or source claim.",
+      "source_ids": [
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain provider precision and exact locator; do not replace unknown capture date with retrieval time. Source asset metadata can preserve an imprecise date in source_version while this date remains null.",
+      "review_gate": "G2",
+      "example": "An image retrieved in November can depict an earlier roof.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_capture_date.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "source_subject_scope",
+      "label": "Source subject and visible scope",
+      "group": "research",
+      "type": "string|null",
+      "definition": "Identified building, tower, unit, elevation or roof segment actually supported by a source.",
+      "source_ids": [
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Link to existing subject_key/building_key and record what is visible, obscured, partial or possibly unrelated. An association-wide photo does not establish a particular tower or unit.",
+      "review_gate": "G2",
+      "example": "North tower east elevation; podium base obscured.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_subject_scope.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "source_claim",
+      "label": "Source-reported claim",
+      "group": "research",
+      "type": "string|null",
+      "definition": "Exact or faithful attributed claim from a source before adopting it as a building fact.",
+      "source_ids": [
+        "UNIT_LISTING",
+        "COUNTY_PROPERTY"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain publisher, date, exact text/image locator and subject match; label transcription versus interpretation. A verified transcription does not verify the claim itself.",
+      "review_gate": "G2",
+      "example": "A listing reports block construction; structural confirmation is pending.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_claim.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "candidate_value",
+      "label": "Research candidate value",
+      "group": "research",
+      "type": "string|number|boolean|null",
+      "definition": "A proposed value or range for the field identified by field_id, separate from its adopted value.",
+      "source_ids": [
+        "PROJECT_METHOD",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Use research_candidate context for photo/listing inference; adopted value remains unknown unless supported. Preserve method, inputs, confidence and review. Candidate estimates cannot automatically enter base_code_floor or the deferred likely scenario.",
+      "review_gate": "G2",
+      "example": "Possible masonry is retained as a candidate while structural construction remains unknown.",
+      "allowed_values": null,
+      "wiki": "docs/fields/candidate_value.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "candidate_confidence",
+      "label": "Candidate confidence assessment",
+      "group": "research",
+      "type": "string|null",
+      "definition": "Qualitative unassessed/low/medium/high assessment of candidate support under a documented method.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Record rationale, visibility and independent-source support. Treat as an uncalibrated qualitative assessment, never a probability or permission to promote an estimate to fact.",
+      "review_gate": "G2",
+      "example": "High visibility of a roof outline does not reveal hidden connections.",
+      "allowed_values": [
+        "unassessed",
+        "low",
+        "medium",
+        "high",
+        null
+      ],
+      "wiki": "docs/fields/candidate_confidence.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_key",
+      "label": "Stable unit key",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Internal identifier for one resolved unit linked to its building_key.",
+      "source_ids": [
+        "PROJECT_METHOD",
+        "CONDO_PLAN"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Preserve raw source identifiers and aliases. Distinguish identical labels in different buildings/towers; uncertain matches remain unresolved. Do not equate a parcel record with one unit automatically.",
+      "review_gate": "G2",
+      "example": "Tower A unit 101 and Tower B unit 101 have different keys.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_key.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_label_raw",
+      "label": "Original unit label",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Unit/apartment identifier exactly as supplied by its source.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "UNIT_LISTING",
+        "CONDO_PLAN"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Extract from either address line or a dedicated field while retaining the full raw address. Preserve leading zeros, letters and tower/building tokens; do not derive a floor from this label alone.",
+      "review_gate": "G2",
+      "example": "A-0204 remains the original label.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_label_raw.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_label_normalized",
+      "label": "Normalized unit label",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Search/matching representation of a unit label under a versioned normalization rule.",
+      "source_ids": [
+        "PROJECT_METHOD",
+        "CONDO_PLAN"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Normalize only supported formatting variations; preserve original labels and meaningful prefixes/zeros. Do not strip a tower identifier or merge collisions without evidence.",
+      "review_gate": "G2",
+      "example": "UNIT 204 and #204 can be aliases within the same confirmed building.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_label_normalized.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_floor_label",
+      "label": "Reported unit floor label",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Source-reported marketed or official floor label for a unit.",
+      "source_ids": [
+        "CONDO_PLAN",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain labels such as 12, PH or mezzanine with source attribution. Distinguish a unit's internal levels from its location in the building. Do not equate this field with physical ordinal.",
+      "review_gate": "G2",
+      "example": "PH2 does not provide a numeric physical floor.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_floor_label.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_floor_ordinals",
+      "label": "Physical floors occupied by unit",
+      "group": "unit",
+      "type": "array of integers|null",
+      "definition": "Supported physical level ordinals occupied by the unit under its approved building-specific convention.",
+      "source_ids": [
+        "CONDO_PLAN",
+        "PERMIT_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "First above-grade physical level is 1; below-grade levels are -1, -2; no zero. Include above-grade podium/parking in physical order. Resolve grade and split levels first, retain all levels of multi-level units, and keep unknown as null. Marketing labels may skip numbers.",
+      "review_gate": "G2",
+      "example": "A duplex spanning physical levels 11 and 12 has [11, 12].",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_floor_ordinals.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_floor_rule",
+      "label": "Unit-numbering rule reference",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Versioned building/tower/wing-specific rule or explicit schedule linking unit labels to floors.",
+      "source_ids": [
+        "CONDO_PLAN",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Validate against independent known unit-floor examples or an authoritative schedule; review held-out cases and exceptions before propagation. Store rule version in every assignment; no universal first-digit shortcut.",
+      "review_gate": "G2",
+      "example": "1204 is mapped only after the specific building's numbering pattern is validated.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_floor_rule.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "property_tenure",
+      "label": "Property ownership form",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Supported condominium, cooperative or other ownership form of the linked record.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "OWNERSHIP_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Preserve source classification and legal-record scope. Tenure does not determine physical building form or imply that each cooperative dwelling has a separate parcel/deed.",
+      "review_gate": "G5",
+      "example": "A cooperative titleholder and individual member interest are different record roles.",
+      "allowed_values": null,
+      "wiki": "docs/fields/property_tenure.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "owner_name_raw",
+      "label": "Source-reported owner name",
+      "group": "ownership",
+      "type": "string|null",
+      "definition": "Party name exactly as reported by the dated ownership source.",
+      "source_ids": [
+        "OWNERSHIP_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain multiple parties and source identifiers; do not merge by name alone. Store outside public Git. A name does not establish residency, current legal title or beneficial ownership.",
+      "review_gate": "G5",
+      "example": "Two equal name strings are not automatically the same person.",
+      "allowed_values": null,
+      "wiki": "docs/fields/owner_name_raw.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "owner_relationship_type",
+      "label": "Source-reported ownership relationship",
+      "group": "ownership",
+      "type": "string|null",
+      "definition": "Role actually supported by the ownership source, such as assessor-reported owner, deed grantee or cooperative titleholder/member interest.",
+      "source_ids": [
+        "OWNERSHIP_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Keep unit-party links and source observations separate. Do not infer membership or occupancy from a cooperative corporation's parcel ownership. Unknown role stays unknown.",
+      "review_gate": "G5",
+      "example": "Assessor-reported owner is distinct from a verified current deed grantee.",
+      "allowed_values": null,
+      "wiki": "docs/fields/owner_relationship_type.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "ownership_as_of",
+      "label": "Ownership observation as-of date",
+      "group": "ownership",
+      "type": "date|null",
+      "definition": "Date to which the source ownership statement applies, when known.",
+      "source_ids": [
+        "OWNERSHIP_RECORD",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Distinguish assessment vintage, deed execution/recording and retrieval dates. Preserve source chronology and superseded observations; do not claim ownership is current solely because a record was retrieved today.",
+      "review_gate": "G5",
+      "example": "A 2026 tax-roll name is labeled to its source vintage, not assumed current after a sale.",
+      "allowed_values": null,
+      "wiki": "docs/fields/ownership_as_of.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
     }
   ]
 }

@@ -16,7 +16,7 @@ Reference documents have been identified where marked reviewed. No building valu
 
 ## Derivation
 
-Use source-reported, normalized, calculated, spatial, code-rule or manual-reviewed; preserve evidence status separately.
+Use source-reported, normalized, calculated, spatial, code-rule, manual-reviewed, visual-observation, visual-inference or numbering-rule. Preserve evidence status and input limitations separately.
 
 ## Evidence, missing values and review
 
@@ -33,3 +33,7 @@ Examples are synthetic or methodological, not assessed buildings.
 ## Implementation and history
 
 Method version: 0.1.0. Status: specified, not implemented or production-approved. Initial entry: 2026-11-29. Reviewer and approval date: unassigned/pending. Add the implemented query/rule path, exact input evidence and validation result before production approval; retain revisions in Git.
+
+## 2026-11-30 scope extension
+
+See [imagery, MF and unit evidence rules](../imagery-unit-enrichment.md). Additional source routes: PROJECT_METHOD. Methods remain specified, not production-approved.

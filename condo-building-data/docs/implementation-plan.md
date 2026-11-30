@@ -44,3 +44,9 @@ Likely-scenario enhancements, full premium/rating engine, commercial carrier sel
 ## Execution status — 2026-11-29
 
 Inventory, acquisition and full-row validation are complete for 66 Final archives; DeSoto Preliminary remains separate. Final inputs contain 1,663,402 source-coded 004/005 candidates, with no structural/key quarantines or duplicate parcel keys found. [G1 review packet](reviews/g1-2026-source-population.md) documents field missingness and unresolved coding/coverage limits. RED-92 is in review; no G1 approval, production parcel master or building assessment is claimed.
+
+## Imagery and unit scope extension — 2026-11-30
+
+After building identity, add [dated imagery and matched unit-listing evidence](imagery-unit-enrichment.md) for construction, stories, roof shape and slope. Derive the program-specific MF class only after supported unit count, building form and story conventions. Candidate estimates stay outside adopted facts and the code-floor base.
+
+Add subsequent building-specific unit-numbering/floor calibration and a later unit-to-owner database with source dates and relationship history. These future unit/ownership deliverables do not block the first building/code-floor release. No photos, listings, unit floors or owners were assessed by this scope addition; G1 remains pending.

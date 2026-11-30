@@ -23,7 +23,7 @@ The 2026 Final source inventory is complete: 66 publisher-listed county archives
 
 Full-row source checks are complete: **11,092,084 Final records** reconcile to **1,663,402 condo/cooperative candidates**, 9,428,682 other-use records and zero structural/key quarantines. No duplicate parcel keys were found. DeSoto Preliminary separately contains 605 candidates. Missing attributes remain visible; no buildings have been assessed and no production gate is approved. [G1 review packet](docs/reviews/g1-2026-source-population.md) · [Quality controls](reports/2026-nal-quality/README.md).
 
-[Linear project P-RED-5](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf) contains six milestones, 14 implementation tasks and a separate DeSoto Final follow-up. Source inventory/acquisition and the all-row scan are complete; RED-92 is in review pending the explicit G1 coverage/inclusion decision.
+[Linear project P-RED-5](https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf) contains six milestones, 18 implementation/research tasks (including later unit/ownership work) and a separate DeSoto Final follow-up. Source inventory/acquisition and the all-row scan are complete; RED-92 is in review pending the explicit G1 coverage/inclusion decision.
 
 The scope includes all publicly available condominium and cooperative records, including low-, mid- and high-rise buildings. It retains the original 12 mitigation fields. A later likely scenario, commercial-carrier expansion and executable insurance rating are outside the first release.
 
@@ -34,3 +34,7 @@ python scripts/validate_scope.py
 ```
 
 This validates the scope package; it does not validate property data or approve code interpretations.
+
+## Added research scope
+
+[Building imagery, MF class and unit records](docs/imagery-unit-enrichment.md) defines dated evidence packs, photo/listing candidates, roof slope, supported MF mapping, building-specific unit-floor rules and a later private unit/ownership register. The scope is recorded; no new property evidence has yet been collected.

@@ -39,3 +39,9 @@ For the base code-floor scenario: Required means assume the applicable minimum p
 ## Nulls and conflicts
 
 Use true nulls for unknown numeric or text values; use the documented Unknown enum where the field provides it. Preserve zero only when the source actually supports zero. Retain conflicting observations and a decision trail; do not silently take the newest, largest, average or most favorable value. Separate rating fallbacks from data and code-floor assumptions.
+
+## Research candidates and future unit/ownership records — 2026-11-30
+
+The [imagery/unit specification](imagery-unit-enrichment.md) adds research_candidate observations. candidate_value and candidate_confidence hold visual/listing estimates while the adopted value remains unknown. Preserve the four evidence categories; a visual inference is not a code-based assumption and does not populate the base or enable likely scenarios. Source claims and capture dates are distinct from adopted facts and retrieval time.
+
+Add a building-linked unit register and versioned unit-floor mapping, followed later by source-dated party records and unit-party relationships. Reuse record_key/subject_key and provenance for these records, preserve many owners per unit and changes over time, and retain cooperative titleholder/member-interest distinctions. Expand all physical nested layouts before implementation. No unit-floor or ownership acquisition has started.

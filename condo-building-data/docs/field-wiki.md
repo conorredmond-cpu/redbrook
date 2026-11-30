@@ -1,6 +1,6 @@
 # Field wiki
 
-Every business, source-control and audit field has an individual wiki. Computed controls and human gate approvals are distinct. No building has been assessed.
+Every business, source-control, research, unit and audit field has an individual wiki. Scope additions are not completed data collection or human approval.
 
 ## Identity
 
@@ -36,6 +36,10 @@ Every business, source-control and audit field has an individual wiki. Computed 
 | [Number of stories](fields/stories.md) | Number of stories for the individual building, with counting convention. |
 | [Building height](fields/building_height.md) | Height under the definition required by the selected code rule. |
 | [Multifamily class](fields/multifamily_class.md) | MF I, II or III classification under a named program rule. |
+| [Roof slope](fields/roof_slope.md) | Supported roof pitch for the identified roof segment, expressed as rise per 12 horizontal units. |
+| [Story-count convention](fields/story_count_basis.md) | Explicit convention used to count a building's stories. |
+| [Building form](fields/building_form.md) | Supported physical form, such as apartment-style, townhouse or rowhouse. |
+| [MF classification rule reference](fields/multifamily_class_rule.md) | Named program, manual/rule, version and applicability used for MF class. |
 
 ## Location
 
@@ -159,3 +163,33 @@ Every business, source-control and audit field has an individual wiki. Computed 
 | [Private logical record locator](fields/row_number.md) | Logical CSV record number in a private exception log, with the header numbered one. |
 | [Private source parcel identifier](fields/parcel_id.md) | A single source PARCEL_ID carried only in private source exception records. |
 | [Private exception reason](fields/reason.md) | Machine-readable explanation for a row or field exception in external evidence storage. |
+
+## Research
+
+| Field | Definition |
+| --- | --- |
+| [Image capture or claim publication date](fields/source_capture_date.md) | Known capture/publication date of the specific image or source claim. |
+| [Source subject and visible scope](fields/source_subject_scope.md) | Identified building, tower, unit, elevation or roof segment actually supported by a source. |
+| [Source-reported claim](fields/source_claim.md) | Exact or faithful attributed claim from a source before adopting it as a building fact. |
+| [Research candidate value](fields/candidate_value.md) | A proposed value or range for the field identified by field_id, separate from its adopted value. |
+| [Candidate confidence assessment](fields/candidate_confidence.md) | Qualitative unassessed/low/medium/high assessment of candidate support under a documented method. |
+
+## Unit
+
+| Field | Definition |
+| --- | --- |
+| [Stable unit key](fields/unit_key.md) | Internal identifier for one resolved unit linked to its building_key. |
+| [Original unit label](fields/unit_label_raw.md) | Unit/apartment identifier exactly as supplied by its source. |
+| [Normalized unit label](fields/unit_label_normalized.md) | Search/matching representation of a unit label under a versioned normalization rule. |
+| [Reported unit floor label](fields/unit_floor_label.md) | Source-reported marketed or official floor label for a unit. |
+| [Physical floors occupied by unit](fields/unit_floor_ordinals.md) | Supported physical level ordinals occupied by the unit under its approved building-specific convention. |
+| [Unit-numbering rule reference](fields/unit_floor_rule.md) | Versioned building/tower/wing-specific rule or explicit schedule linking unit labels to floors. |
+| [Property ownership form](fields/property_tenure.md) | Supported condominium, cooperative or other ownership form of the linked record. |
+
+## Ownership
+
+| Field | Definition |
+| --- | --- |
+| [Source-reported owner name](fields/owner_name_raw.md) | Party name exactly as reported by the dated ownership source. |
+| [Source-reported ownership relationship](fields/owner_relationship_type.md) | Role actually supported by the ownership source, such as assessor-reported owner, deed grantee or cooperative titleholder/member interest. |
+| [Ownership observation as-of date](fields/ownership_as_of.md) | Date to which the source ownership statement applies, when known. |

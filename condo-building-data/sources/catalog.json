@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-29",
+  "reviewed_on": "2026-11-30",
   "sources": [
     {
       "id": "DOR_GUIDE_2025",
@@ -119,6 +119,55 @@
       "url": "https://www.floridarevenue.com/property/dataportal/Pages/default.aspx?path=/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL",
       "status": "reference_reviewed",
       "locator": "Public SharePoint folder/file listing; captured evidence and 2026F inventory under sources/inventories/2026-final"
+    },
+    {
+      "id": "BUILDING_IMAGERY",
+      "title": "Building-matched aerial, oblique and street imagery",
+      "url": null,
+      "status": "to_select",
+      "locator": "Provider/image ID, exact building footprint, capture date, viewing direction, visible extent and reuse terms; no imagery acquired in this scope change"
+    },
+    {
+      "id": "UNIT_LISTING",
+      "title": "Unit real-estate listings and attached floor plans",
+      "url": null,
+      "status": "to_select",
+      "locator": "Exact unit and building match, original listing ID/URL, publisher/date, image or text locator; preserve claims and syndicated duplicates"
+    },
+    {
+      "id": "CONDO_PLAN",
+      "title": "Recorded condominium plans, declarations and unit schedules",
+      "url": null,
+      "status": "to_select",
+      "locator": "County clerk instrument/book/page, amendments, building/tower identifier, floor label and unit schedule"
+    },
+    {
+      "id": "OWNERSHIP_RECORD",
+      "title": "Assessor ownership records, recorded deeds and cooperative interest records",
+      "url": null,
+      "status": "future_source_selection",
+      "locator": "Unit/parcel match, exact instrument/source record, reported party role and as-of date; no owners collected in this scope change"
+    },
+    {
+      "id": "CITIZENS_MF_REFERENCE",
+      "title": "Citizens PRM manual in filing 25-056573: MF building definitions",
+      "url": "https://drive.google.com/file/d/1JZcmgzPEgGZBMpcXi_UdNm-i1D7nagY1/view",
+      "status": "reference_reviewed_not_current_rule_approval",
+      "locator": "Externally retained citizens-ho-25-056573.pdf; PDF page 52 / printed page 48, Rule 304.C.2 (page edition 8/2025 in filing with July 2026 tables); PDF page 50 townhouse/rowhouse exception. Reviewed 2026-11-30; later complete amendments remain unverified."
+    },
+    {
+      "id": "CITIZENS_MF_JOB_AID",
+      "title": "Citizens EZLynx Premium and Mitigation Discrepancies",
+      "url": "https://training.citizensfla.com/lms/courses/core/CIS_Resources/Job_Aids/Clearinghouse_EZLynx_Premium_Mitigation_Discrepancies.pdf",
+      "status": "reference_reviewed",
+      "locator": "April 17, 2025 job aid, PDF page 7: Type I 5+ units/1-3 stories, Type II 4-6, Type III 7+; corroborating historical reference, not current rating approval"
+    },
+    {
+      "id": "CITIZENS_JULY2026_BULLETIN",
+      "title": "Citizens July 2026 rate, rule and wind-loss mitigation updates",
+      "url": "https://www.citizensfla.com/en/-/20260430-july-2026-rate-rule-and-wind-loss-mitigation-updates",
+      "status": "reference_reviewed",
+      "locator": "April 30, 2026 bulletin: July 1 effective date, HO-6 table update and townhouse/rowhouse exception to 5+ unit selection. Bulletin warns it is historical; current manuals must be checked before production use."
     }
   ]
 }

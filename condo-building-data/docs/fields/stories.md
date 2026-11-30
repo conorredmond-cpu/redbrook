@@ -17,7 +17,7 @@ Reference documents have been identified where marked reviewed. No building valu
 
 ## Derivation
 
-Resolve above/below-grade and parking-level conventions before carrier class mapping. Do not derive stories from unit count.
+Resolve above/below-grade, parking/podium, mezzanine and rooftop conventions in story_count_basis before carrier mapping. Use matched building records, full elevations and explicit building-story claims; unit floor/internal levels and unit count do not establish building stories. Incomplete views remain candidates or unknown.
 
 ## Evidence, missing values and review
 
@@ -34,3 +34,7 @@ Examples are synthetic or methodological, not assessed buildings.
 ## Implementation and history
 
 Method version: 0.1.0. Status: specified, not implemented or production-approved. Initial entry: 2026-11-29. Reviewer and approval date: unassigned/pending. Add the implemented query/rule path, exact input evidence and validation result before production approval; retain revisions in Git.
+
+## 2026-11-30 scope extension
+
+See [imagery, MF and unit evidence rules](../imagery-unit-enrichment.md). Additional source routes: BUILDING_IMAGERY, UNIT_LISTING, CONDO_PLAN. Methods remain specified, not production-approved.

@@ -18,7 +18,7 @@ Reference documents have been identified where marked reviewed. No building valu
 
 ## Derivation
 
-Statewide population includes low-, mid- and high-rise condos/cooperatives. Classify only after relevant program definitions are verified; do not exclude unknown classes.
+Classify the individual building under multifamily_class_rule using supported building_form, unit_count and stories with story_count_basis. The reviewed Citizens reference has eligible 5+ unit bands MF I <=3, MF II 4-6, MF III >=7 stories; townhouse/rowhouse and 1-4-unit cases require separate treatment. Current rule approval is pending. Unknown inputs or visual estimates yield an unknown adopted class and, if useful, a separate candidate.
 
 ## Evidence, missing values and review
 
@@ -35,3 +35,7 @@ Examples are synthetic or methodological, not assessed buildings.
 ## Implementation and history
 
 Method version: 0.1.0. Status: specified, not implemented or production-approved. Initial entry: 2026-11-29. Reviewer and approval date: unassigned/pending. Add the implemented query/rule path, exact input evidence and validation result before production approval; retain revisions in Git.
+
+## 2026-11-30 scope extension
+
+See [imagery, MF and unit evidence rules](../imagery-unit-enrichment.md). Additional source routes: CITIZENS_MF_REFERENCE, CITIZENS_MF_JOB_AID, CITIZENS_JULY2026_BULLETIN. Methods remain specified, not production-approved.

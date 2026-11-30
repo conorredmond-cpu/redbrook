@@ -27,7 +27,8 @@
   "contexts": [
     "observed",
     "reference_2023",
-    "base_code_floor"
+    "base_code_floor",
+    "research_candidate"
   ],
   "default_risk_category": null,
   "likely_scenario_enabled": false,

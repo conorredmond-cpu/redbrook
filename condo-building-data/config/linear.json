@@ -31,7 +31,9 @@
       "scope_keys": [
         "S05",
         "S06",
-        "S07"
+        "S07",
+        "S16",
+        "S18"
       ]
     },
     "M4": {
@@ -49,14 +51,16 @@
       "scope_keys": [
         "S11",
         "S12",
-        "S13"
+        "S13",
+        "S17"
       ]
     },
     "M6": {
       "id": "41291e3a-1925-42ad-8f9a-98296ac19268",
       "name": "6. Audited release",
       "scope_keys": [
-        "S14"
+        "S14",
+        "S19"
       ]
     }
   },
@@ -75,6 +79,11 @@
       "id": "f92189f7-c916-4ce5-b807-d2704fe51c27",
       "title": "G1 review - 2026 sources and condo/cooperative population",
       "url": "https://linear.app/redbrookinsurance/document/g1-review-2026-sources-and-condocooperative-population-b184a0e9fe0b"
+    },
+    {
+      "id": "29def5e5-c594-463b-8bcd-89eaf27bc114",
+      "title": "Building imagery, MF classification and future unit records",
+      "url": "https://linear.app/redbrookinsurance/document/building-imagery-mf-classification-and-future-unit-records-6b872419813a"
     }
   ],
   "issues": {
@@ -137,6 +146,22 @@
     "S15": {
       "id": "RED-104",
       "url": "https://linear.app/redbrookinsurance/issue/RED-104/track-desoto-preliminary-until-its-2026-final-nal-is-available"
+    },
+    "S16": {
+      "id": "RED-105",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-105/research-building-imagery-listing-claims-stories-and-roof-geometry"
+    },
+    "S17": {
+      "id": "RED-106",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-106/validate-mf-building-classification-rules-and-supported-inputs"
+    },
+    "S18": {
+      "id": "RED-107",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-107/build-unit-register-and-validate-building-specific-floor-numbering"
+    },
+    "S19": {
+      "id": "RED-108",
+      "url": "https://linear.app/redbrookinsurance/issue/RED-108/plan-later-private-unit-to-owner-register-and-ownership-history"
     }
   }
 }

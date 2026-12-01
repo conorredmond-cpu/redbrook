@@ -50,3 +50,7 @@ Inventory, acquisition and full-row validation are complete for 66 Final archive
 After building identity, add [dated imagery and matched unit-listing evidence](imagery-unit-enrichment.md) for construction, stories, roof shape and slope. Derive the program-specific MF class only after supported unit count, building form and story conventions. Candidate estimates stay outside adopted facts and the code-floor base.
 
 Add subsequent building-specific unit-numbering/floor calibration and a later unit-to-owner database with source dates and relationship history. These future unit/ownership deliverables do not block the first building/code-floor release. No photos, listings, unit floors or owners were assessed by this scope addition; G1 remains pending.
+
+## Ground-level layout addition — 2026-12-01
+
+Extend imagery research and unit-floor reconciliation with [ground-level use/enclosure and the lowest residential physical level](imagery-unit-enrichment.md#ground-level-use-and-lowest-residential-level). Distinguish lobby/parking/mixed/residential uses and marketed floor labels; preserve uncertainty and require G2 review. These are future flood-analysis inputs, not measured elevation or a flood-rating conclusion.

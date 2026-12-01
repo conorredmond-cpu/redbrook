@@ -54,6 +54,18 @@ Use separate building, unit, party/source-owner and unit-party relationship reco
 
 Use public official records as the starting evidence, with cooperative interests and suppressed/unavailable records identified as coverage gaps. Do not promise complete owner coverage from NAL alone. Owner observations and unit-level source material stay in private external storage; the public corporate Git repository contains methods, wikis, schemas and safe summaries. Ownership research is not a contact/outreach task.
 
+## Ground-level use and lowest residential level
+
+Added 2026-12-01 for future flood analysis and unit-floor mapping. Capture three separate building fields: [lowest above-grade level use](fields/lowest_above_grade_level_use.md), [its enclosure](fields/lowest_above_grade_level_enclosure.md), and [lowest residential physical level](fields/lowest_residential_floor_ordinal.md). Use categories distinguish residential, lobby, parking, mixed, other, open/unoccupied and unknown; enclosure distinguishes open, partially enclosed, enclosed and unknown.
+
+Identify the physical ground/lowest above-grade level independently of a sign or listing calling a level first floor. A ground-level garage and lobby is mixed use; retain its components and any residential use in the source scope/claim. Count above-grade parking/podium levels consistently with the unit-floor convention. Verify basements, sloping grade and split levels before assigning the lowest residential ordinal. A partial set of listings cannot establish where all residential units begin.
+
+Use building floor-use plans, recorded unit schedules, assessor details and matched dated views. A garage entrance proves only the visible access, not exclusive use of the whole floor. An enclosed lobby can coexist with open parking; store use and enclosure separately. Review conflicts and obscured ground levels under G2, retaining candidates/unknowns where needed. RED-105 collects this evidence; RED-107 reconciles it with unit-floor rules.
+
+Example: lobby/parking at physical level 1, parking at level 2, homes beginning at level 3. Store mixed ground-level use and lowest residential ordinal 3; a marketed first-floor unit can still occupy physical level 3.
+
+These are descriptive layout fields for later flood analysis. They do not establish measured height above grade, elevation against a stated vertical datum, flood depth, compliant flood openings, a regulatory lowest floor, or a premium credit. Those require separate evidence and applicable model/rule review. [FEMA's elevation-certificate overview](https://www.floodsmart.gov/get-insured/elevation-certificates) explains the separate height/elevation information; no flood rating model or complete elevation schema is added here.
+
 ## Manual review and acceptance
 
 | Gate / trigger | Review evidence | Required outcome |

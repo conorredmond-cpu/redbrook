@@ -42,3 +42,7 @@ Conor identified DeSoto in the 2026P directory. The Preliminary archive is acqui
 ## 2026-11-30: imagery, MF class and future unit/owner records
 
 Conor added imagery and matched unit listings to support research on construction, roof shape/slope and stories; MF I/II/III mapping must follow supported building inputs and a named rule. Unit-numbering conventions will be established per building/tower/wing, preserving original identifiers. A unit/owner database is a later deliverable. [Evidence rules and field specifications](imagery-unit-enrichment.md) retain estimates separately from facts and the code-floor base. This scope expansion is not G1 approval.
+
+## 2026-12-01: ground-level use for future flood analysis
+
+Conor requested identification of a lobby or parking garage on the first level. Add ground/lowest above-grade level use and enclosure, plus the lowest residential physical ordinal. Preserve mixed use and unknowns and reconcile with building-specific unit numbering. [Field definitions and evidence rules](imagery-unit-enrichment.md#ground-level-use-and-lowest-residential-level). This scope change does not approve G1 or start flood rating.

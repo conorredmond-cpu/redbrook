@@ -34,3 +34,7 @@ The [source/population packet](reviews/g1-2026-source-population.md) proposes pr
 ## Imagery, MF and unit review additions — 2026-11-30
 
 Use the [expanded evidence/acceptance table](imagery-unit-enrichment.md#manual-review-and-acceptance). G2 covers image/listing matches, roof/story/material conflicts and building-specific unit-floor rules. G4 covers MF program eligibility, boundary cases at 3/4 and 6/7 stories and counting conventions. G5 covers a later unit/owner release. Review full source evidence and alternatives; preserve candidates and unknowns when support is inadequate. No gate state changes with this scope update.
+
+## Ground-level review additions — 2026-12-01
+
+G2 also reviews [ground-level use, enclosure and the lowest residential level](imagery-unit-enrichment.md#ground-level-use-and-lowest-residential-level): mixed use, partial/obscured views, basements, sloping grade, split levels and conflicts between physical and marketed floor numbers. The reviewer sees floor-use plans, dated views, unit schedules and proposed ordinals. Incomplete coverage leaves candidates/unknowns; no flood credit or gate approval is implied.

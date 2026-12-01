@@ -2530,6 +2530,88 @@
       "wiki": "docs/fields/ownership_as_of.md",
       "implementation_status": "specified_not_implemented",
       "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "lowest_above_grade_level_use",
+      "label": "Lowest above-grade level use",
+      "group": "building",
+      "type": "string",
+      "definition": "Use of the ground/lowest above-grade physical level of the individual building, independent of marketed floor numbering.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CONDO_PLAN",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Building-specific floor-use/elevation plan, property record or dated image/listing locator; exact physical-level convention and visible scope required",
+      "derivation": "Identify physical level 1 under the documented building convention, including ground-level parking/access beneath an elevated structure. Classify residential, lobby, parking, mixed, other, open_unoccupied or unknown using matched plans, property records and dated views. A lobby plus garage is mixed; preserve components in source_subject_scope/source_claim. A visible garage entrance alone does not establish the whole level. Resolve sloping-grade/split-level ambiguity or retain unknown.",
+      "review_gate": "G2",
+      "example": "Parking and an enclosed lobby share the ground level: mixed, with both components recorded.",
+      "allowed_values": [
+        "residential",
+        "lobby",
+        "parking",
+        "mixed",
+        "other",
+        "open_unoccupied",
+        "unknown"
+      ],
+      "wiki": "docs/fields/lowest_above_grade_level_use.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "ground-level-scope-0.1.0"
+    },
+    {
+      "id": "lowest_above_grade_level_enclosure",
+      "label": "Lowest above-grade level enclosure",
+      "group": "building",
+      "type": "string",
+      "definition": "Observed enclosure of the same ground/lowest above-grade physical level: open, partially enclosed, enclosed or unknown.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CONDO_PLAN",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Building-specific floor-use/elevation plan, property record or dated image/listing locator; exact physical-level convention and visible scope required",
+      "derivation": "Record enclosure separately from use, with visible extent and date. An open parking area alongside an enclosed lobby can be partially_enclosed when the overall level is adequately documented. Obscured or incomplete views remain candidates or unknown. This descriptive field does not establish compliant flood openings, breakaway walls, floodproofing or a regulatory lowest-floor determination.",
+      "review_gate": "G2",
+      "example": "A garage can be open or enclosed; parking use does not decide enclosure.",
+      "allowed_values": [
+        "open",
+        "partially_enclosed",
+        "enclosed",
+        "unknown"
+      ],
+      "wiki": "docs/fields/lowest_above_grade_level_enclosure.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "ground-level-scope-0.1.0"
+    },
+    {
+      "id": "lowest_residential_floor_ordinal",
+      "label": "Lowest residential physical level",
+      "group": "building",
+      "type": "integer|null",
+      "definition": "Lowest physical level containing a dwelling unit, under the same building-specific convention as unit_floor_ordinals.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CONDO_PLAN",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Building-specific floor-use/elevation plan, property record or dated image/listing locator; exact physical-level convention and visible scope required",
+      "derivation": "Use a supported floor-use schedule or reconciled unit/plan evidence to identify the lowest level with residential units. Adopt the minimum ordinal only when lower-level coverage is sufficient to rule out lower dwellings; a partial listing sample is insufficient. Preserve below-grade negative ordinals where supported, no zero, and resolve split levels first. Lobby, parking and common amenities are not dwelling units. Keep null if unresolved; this ordinal is not measured height, elevation or an NFIP lowest-floor designation.",
+      "review_gate": "G2",
+      "example": "Physical level 1 is lobby/parking, level 2 parking, and homes begin on physical level 3: 3, even if listings call it floor 1.",
+      "allowed_values": null,
+      "wiki": "docs/fields/lowest_residential_floor_ordinal.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "ground-level-scope-0.1.0"
     }
   ]
 }

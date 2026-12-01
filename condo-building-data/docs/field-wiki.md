@@ -40,6 +40,9 @@ Every business, source-control, research, unit and audit field has an individual
 | [Story-count convention](fields/story_count_basis.md) | Explicit convention used to count a building's stories. |
 | [Building form](fields/building_form.md) | Supported physical form, such as apartment-style, townhouse or rowhouse. |
 | [MF classification rule reference](fields/multifamily_class_rule.md) | Named program, manual/rule, version and applicability used for MF class. |
+| [Lowest above-grade level use](fields/lowest_above_grade_level_use.md) | Use of the ground/lowest above-grade physical level of the individual building, independent of marketed floor numbering. |
+| [Lowest above-grade level enclosure](fields/lowest_above_grade_level_enclosure.md) | Observed enclosure of the same ground/lowest above-grade physical level: open, partially enclosed, enclosed or unknown. |
+| [Lowest residential physical level](fields/lowest_residential_floor_ordinal.md) | Lowest physical level containing a dwelling unit, under the same building-specific convention as unit_floor_ordinals. |
 
 ## Location
 

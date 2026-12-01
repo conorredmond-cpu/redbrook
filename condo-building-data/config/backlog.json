@@ -192,7 +192,7 @@
       "depends_on": [
         "S06"
       ],
-      "acceptance": "Building-matched dated evidence packs or explicit gaps; construction/story/roof claims, observations and candidates separated; calibrated G2 method and full source/field coverage.",
+      "acceptance": "Building-matched dated evidence packs or explicit gaps; construction/story/roof claims, observations and candidates separated; calibrated G2 method and full source/field coverage. Ground-level use/enclosure and lowest residential level supported or explicitly unknown; mixed/obscured/basement/grade cases reviewed.",
       "gate": "G2",
       "status": "not_started",
       "linear_issue_id": "RED-105",
@@ -218,7 +218,7 @@
         "S06",
         "S16"
       ],
-      "acceptance": "Future extension: preserved unit aliases/identifiers, tower-specific floor rules, held-out calibration, exceptions and marketing/physical-floor separation; G2 method approval.",
+      "acceptance": "Future extension: preserved unit aliases/identifiers, tower-specific floor rules, held-out calibration, exceptions and marketing/physical-floor separation; G2 method approval. Reconcile marketed labels with ground-level lobby/parking, lowest residential physical ordinal and podium/basement conventions.",
       "gate": "G2",
       "status": "not_started",
       "linear_issue_id": "RED-107",

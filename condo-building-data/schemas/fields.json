@@ -1,0 +1,2617 @@
+{
+  "schema_version": "0.1.0",
+  "fields": [
+    {
+      "id": "assessment_year",
+      "label": "Assessment year",
+      "group": "identity",
+      "type": "integer",
+      "definition": "Assessment vintage of the source record.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "ASMNT_YR, field 4",
+      "derivation": "Require 2026 for this release. Reject mixed-year inputs.",
+      "review_gate": "G1",
+      "example": "2026",
+      "allowed_values": null,
+      "wiki": "docs/fields/assessment_year.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "roll_stage",
+      "label": "Roll stage",
+      "group": "identity",
+      "type": "string",
+      "definition": "Certification stage of the selected source file.",
+      "source_ids": [
+        "DOR_PORTAL"
+      ],
+      "source_locator": "File listing, certification metadata and submission identifier",
+      "derivation": "Require Final (F) for the production input manifest and retain revision evidence. Preliminary (P) may be retained only in a separate labeled supplemental manifest, excluded from Final production inputs unless scope is explicitly changed. FILE_T=R means real property, not Final; never filter FILE_T=F.",
+      "review_gate": "G1",
+      "example": "F",
+      "allowed_values": [
+        "F",
+        "P"
+      ],
+      "wiki": "docs/fields/roll_stage.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "county",
+      "label": "County name",
+      "group": "identity",
+      "type": "string",
+      "definition": "County name without the word County.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "CO_NO, field 1; county lookup",
+      "derivation": "Map DOR code, which is not a FIPS code, to canonical county name. Preserve the original code in lineage.",
+      "review_gate": "G1",
+      "example": "Broward",
+      "allowed_values": null,
+      "wiki": "docs/fields/county.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "parcel_ids",
+      "label": "Parcel IDs",
+      "group": "identity",
+      "type": "array[string]",
+      "definition": "All source parcel identifiers linked to this building.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "PARCEL_ID, field 2",
+      "derivation": "Qualify by county and assessment year; preserve punctuation and leading zeros. Use a parcel-building bridge for many-to-many matches.",
+      "review_gate": "G2",
+      "example": "Two parcels linked to one physical building, with both original IDs retained.",
+      "allowed_values": null,
+      "wiki": "docs/fields/parcel_ids.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "land_use_code",
+      "label": "Land use code",
+      "group": "identity",
+      "type": "string",
+      "definition": "DOR use classification used for inclusion.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "DOR_UC, field 8; 2026 public NAL use-code table",
+      "derivation": "Normalize to three digits. Include 004 and 005; retain 009 as relationship evidence only. Review county coding exceptions before any inclusion change.",
+      "review_gate": "G1",
+      "example": "004",
+      "allowed_values": [
+        "004",
+        "005"
+      ],
+      "wiki": "docs/fields/land_use_code.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "raw_address",
+      "label": "Original physical address",
+      "group": "identity",
+      "type": "object",
+      "definition": "Unmodified physical street, supplemental address, city and ZIP source values.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "PHY_ADDR1, PHY_ADDR2, PHY_CITY, PHY_ZIPCD; fields 99-102",
+      "derivation": "Preserve input strings as a single source-address object. Do not replace physical address with owner mailing address.",
+      "review_gate": "G2",
+      "example": "Synthetic: PHY_ADDR1=100 EXAMPLE ST APT 2; PHY_ADDR2 empty.",
+      "allowed_values": null,
+      "wiki": "docs/fields/raw_address.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "street_address",
+      "label": "Standardized street address",
+      "group": "identity",
+      "type": "string",
+      "definition": "Building street address with dwelling-unit identifiers removed.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "PHY_ADDR1 and PHY_ADDR2; versioned normalization rules",
+      "derivation": "Normalize whitespace, case and approved abbreviations. Remove unit tokens from either address line. Preserve building/tower identifiers and raw address; ambiguous tokens require review.",
+      "review_gate": "G2",
+      "example": "Synthetic: 100 EXAMPLE ST APT 2 -> 100 EXAMPLE ST.",
+      "allowed_values": null,
+      "wiki": "docs/fields/street_address.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "city",
+      "label": "City",
+      "group": "identity",
+      "type": "string",
+      "definition": "City attached to the physical address.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "PHY_CITY, field 101",
+      "derivation": "Normalize spelling using approved lookup; preserve source. Do not treat postal city as governing jurisdiction.",
+      "review_gate": "G2",
+      "example": "A mailing city can differ from the permitting jurisdiction.",
+      "allowed_values": null,
+      "wiki": "docs/fields/city.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "zip5",
+      "label": "ZIP Code",
+      "group": "identity",
+      "type": "string",
+      "definition": "Five-digit physical-address ZIP Code.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "PHY_ZIPCD, field 102",
+      "derivation": "Keep as a five-character string. Preserve leading zeros; extract first five digits only from a valid ZIP+4. Do not pad malformed values into invented ZIPs.",
+      "review_gate": "G2",
+      "example": "Synthetic valid format: 01234.",
+      "allowed_values": null,
+      "wiki": "docs/fields/zip5.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "building_id",
+      "label": "Public building ID",
+      "group": "identity",
+      "type": "string",
+      "definition": "Requested human-readable building identifier.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "County + standardized address + ZIP5",
+      "derivation": "Join COUNTY NAME - STANDARDIZED STREET ADDRESS - ZIP5. Require unique resolved building identity; collisions remain in review, without silent merging or suffixing.",
+      "review_gate": "G2",
+      "example": "Synthetic: BROWARD - 100 EXAMPLE ST - 33301.",
+      "allowed_values": null,
+      "wiki": "docs/fields/building_id.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "building_key",
+      "label": "Internal building key",
+      "group": "identity",
+      "type": "string",
+      "definition": "Stable internal identifier supporting revisions and crosswalks.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Versioned entity-resolution registry",
+      "derivation": "Assign an opaque key after resolution; track splits, merges and address changes. This does not replace the requested public ID.",
+      "review_gate": "G2",
+      "example": "A corrected address keeps the same internal key if the physical building is unchanged.",
+      "allowed_values": null,
+      "wiki": "docs/fields/building_key.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "building_geometry",
+      "label": "Building geometry reference",
+      "group": "identity",
+      "type": "object",
+      "definition": "Reference to the geometry used to resolve the individual structure.",
+      "source_ids": [
+        "COUNTY_GIS"
+      ],
+      "source_locator": "Layer, feature ID, vintage, CRS and evidence asset",
+      "derivation": "Prefer a footprint; parcel geometry supports matching but is not proof of one building. Record multipart/overlap and multi-building cases.",
+      "review_gate": "G2",
+      "example": "One parcel containing three footprints yields three candidate buildings, not one.",
+      "allowed_values": null,
+      "wiki": "docs/fields/building_geometry.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "year_built",
+      "label": "Year built",
+      "group": "building",
+      "type": "integer|null",
+      "definition": "Actual construction year reported for the resolved building.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "COUNTY_PROPERTY"
+      ],
+      "source_locator": "ACT_YR_BLT, field 49",
+      "derivation": "Carry NAL value only after confirming it applies to this building. Conflicts and parcel-primary-structure ambiguity remain unknown pending review.",
+      "review_gate": "G2",
+      "example": "Conflicting years 1980 and 2005 are reviewed; do not average them.",
+      "allowed_values": null,
+      "wiki": "docs/fields/year_built.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "effective_year_built",
+      "label": "Effective year built",
+      "group": "building",
+      "type": "integer|null",
+      "definition": "Effective age year as reported in assessment data.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "EFF_YR_BLT, field 48",
+      "derivation": "Preserve separately from actual construction and permit dates; never use it as proof of a later code edition or retrofit.",
+      "review_gate": "G2",
+      "example": "An effective year of 2010 does not prove construction under the 2010 code.",
+      "allowed_values": null,
+      "wiki": "docs/fields/effective_year_built.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "unit_count",
+      "label": "Unit count",
+      "group": "building",
+      "type": "integer|null",
+      "definition": "Distinct dwelling units assigned to the building.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "COUNTY_PROPERTY"
+      ],
+      "source_locator": "NO_RES_UNTS, field 52",
+      "derivation": "Reconcile source unit counts against the bridge and building records. Do not count parcel rows as units. Avoid counting a cooperative total once for every member parcel.",
+      "review_gate": "G2",
+      "example": "One cooperative parcel can represent 20 units; row count 1 is not unit count 1.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_count.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "total_just_value",
+      "label": "Total just value",
+      "group": "building",
+      "type": "number|null; USD",
+      "definition": "Sum of attributable source just values for the building.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "JV, field 11",
+      "derivation": "Sum each attributable value once. No pro-rata allocation across buildings without supported allocation evidence. Missing contributions produce an incomplete/unknown total with coverage retained.",
+      "review_gate": "G2",
+      "example": "Synthetic: 2 attributable parcels at 100000 and 150000 yield 250000; this is not replacement cost.",
+      "allowed_values": null,
+      "wiki": "docs/fields/total_just_value.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "total_living_area",
+      "label": "Total living area (NAL basis)",
+      "group": "building",
+      "type": "number|null; square feet",
+      "definition": "Aggregated NAL effective living/usable area on the source basis.",
+      "source_ids": [
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "TOT_LVG_AREA, field 50",
+      "derivation": "Sum attributable areas once. Preserve the source effective-area basis, which can include adjusted components. Do not relabel it as interior area or footprint area.",
+      "review_gate": "G2",
+      "example": "Synthetic: 900 + 1100 source square feet = 2000 on the same NAL basis.",
+      "allowed_values": null,
+      "wiki": "docs/fields/total_living_area.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "average_just_value",
+      "label": "Average just value per unit",
+      "group": "building",
+      "type": "number|null; USD/unit",
+      "definition": "Total attributable just value divided by the matching dwelling-unit count.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "total_just_value / unit_count plus aggregation coverage",
+      "derivation": "Calculate only when numerator and denominator cover the same complete unit population and unit count is positive. Otherwise null; retain partial coverage separately.",
+      "review_gate": "G2",
+      "example": "Synthetic: 250000 / 2 = 125000 per unit.",
+      "allowed_values": null,
+      "wiki": "docs/fields/average_just_value.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "average_living_area",
+      "label": "Average living area per unit",
+      "group": "building",
+      "type": "number|null; square feet/unit",
+      "definition": "Total attributable NAL area divided by the matching dwelling-unit count.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "total_living_area / unit_count plus aggregation coverage",
+      "derivation": "Use matched complete populations and positive unit count. Do not average parcel averages. Preserve effective-area basis.",
+      "review_gate": "G2",
+      "example": "Synthetic: 2000 / 2 = 1000 source-basis square feet per unit.",
+      "allowed_values": null,
+      "wiki": "docs/fields/average_living_area.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "aggregation_coverage",
+      "label": "Aggregation coverage",
+      "group": "building",
+      "type": "object",
+      "definition": "Coverage and reconciliation detail for counts, values and areas.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Source rows, inclusion/exclusion decisions and parcel-building bridge",
+      "derivation": "Retain expected/included/missing units, parcel counts, numerator coverage, partial sums and allocation rationale. No unknown contribution becomes zero.",
+      "review_gate": "G2",
+      "example": "A value missing for one of ten units prevents a complete ten-unit average.",
+      "allowed_values": null,
+      "wiki": "docs/fields/aggregation_coverage.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "construction_type",
+      "label": "Construction type",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Building-specific source construction description.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "COUNTY_PROPERTY",
+        "PERMIT_RECORD",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "CONST_CLASS, field 47, and actual building descriptions",
+      "derivation": "Retain raw source class and narrative. Reconcile building records, structural plans and listing claims. Exterior finish alone does not prove structural construction; photo-based structural guesses remain research candidates. Resolve mixed structures and contradictions before a versioned AIR mapping.",
+      "review_gate": "G2",
+      "example": "A masonry description must establish structural relevance before any model classification.",
+      "allowed_values": null,
+      "wiki": "docs/fields/construction_type.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "air_construction_code",
+      "label": "AIR construction code",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Supported model construction classification, when mapping is established.",
+      "source_ids": [
+        "AIR_MAPPING"
+      ],
+      "source_locator": "Construction narrative + exact AIR model mapping/version",
+      "derivation": "Require a documented construction description supporting the assigned code. Leave unknown when only an incompatible source class is available.",
+      "review_gate": "G4",
+      "example": "Unsupported mapping from CONST_CLASS=3 remains unknown.",
+      "allowed_values": null,
+      "wiki": "docs/fields/air_construction_code.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "stories",
+      "label": "Number of stories",
+      "group": "building",
+      "type": "integer|null",
+      "definition": "Number of stories for the individual building, with counting convention.",
+      "source_ids": [
+        "COUNTY_PROPERTY",
+        "PERMIT_RECORD",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "CONDO_PLAN"
+      ],
+      "source_locator": "Building card or approved elevation plans",
+      "derivation": "Resolve above/below-grade, parking/podium, mezzanine and rooftop conventions in story_count_basis before carrier mapping. Use matched building records, full elevations and explicit building-story claims; unit floor/internal levels and unit count do not establish building stories. Incomplete views remain candidates or unknown.",
+      "review_gate": "G2",
+      "example": "A 20-unit parcel does not establish the number of stories.",
+      "allowed_values": null,
+      "wiki": "docs/fields/stories.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "building_height",
+      "label": "Building height",
+      "group": "building",
+      "type": "number|null; feet",
+      "definition": "Height under the definition required by the selected code rule.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY"
+      ],
+      "source_locator": "Approved elevations and exact height definition",
+      "derivation": "Retain measurement basis such as mean roof height; do not convert a story count to feet without a separately labeled supported assumption.",
+      "review_gate": "G3",
+      "example": "A rule requiring mean roof height cannot use an unspecified maximum height without review.",
+      "allowed_values": null,
+      "wiki": "docs/fields/building_height.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "multifamily_class",
+      "label": "Multifamily class",
+      "group": "building",
+      "type": "string|null",
+      "definition": "MF I, II or III classification under a named program rule.",
+      "source_ids": [
+        "CARRIER_RULE",
+        "CITIZENS_MF_REFERENCE",
+        "CITIZENS_MF_JOB_AID",
+        "CITIZENS_JULY2026_BULLETIN"
+      ],
+      "source_locator": "Versioned height/story and occupancy definitions",
+      "derivation": "Classify the individual building under multifamily_class_rule using supported building_form, unit_count and stories with story_count_basis. The reviewed Citizens reference has eligible 5+ unit bands MF I <=3, MF II 4-6, MF III >=7 stories; townhouse/rowhouse and 1-4-unit cases require separate treatment. Current rule approval is pending. Unknown inputs or visual estimates yield an unknown adopted class and, if useful, a separate candidate.",
+      "review_gate": "G4",
+      "example": "Unknown program definition -> unknown MF class.",
+      "allowed_values": [
+        "MF I",
+        "MF II",
+        "MF III",
+        null
+      ],
+      "wiki": "docs/fields/multifamily_class.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "latitude",
+      "label": "Latitude",
+      "group": "location",
+      "type": "number|null; decimal degrees",
+      "definition": "Latitude of the selected building point.",
+      "source_ids": [
+        "COUNTY_GIS"
+      ],
+      "source_locator": "Footprint/geocode feature and coordinate transformation",
+      "derivation": "Prefer point-on-surface of the resolved footprint; publish WGS84 coordinates and pair with longitude and coordinate quality. Parcel centroids need scope review.",
+      "review_gate": "G3",
+      "example": "Synthetic coordinate example: 26.000000; not an assessed location.",
+      "allowed_values": null,
+      "wiki": "docs/fields/latitude.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "longitude",
+      "label": "Longitude",
+      "group": "location",
+      "type": "number|null; decimal degrees",
+      "definition": "Longitude of the selected building point.",
+      "source_ids": [
+        "COUNTY_GIS"
+      ],
+      "source_locator": "Same geometry and transformation as latitude",
+      "derivation": "Pair with latitude in WGS84; validate sign/order and location within the resolved county.",
+      "review_gate": "G3",
+      "example": "Synthetic coordinate example: -80.000000; not an assessed location.",
+      "allowed_values": null,
+      "wiki": "docs/fields/longitude.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "coordinate_quality",
+      "label": "Coordinate quality",
+      "group": "location",
+      "type": "object",
+      "definition": "Method, datum, precision and uncertainty of the selected point.",
+      "source_ids": [
+        "COUNTY_GIS",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Source geometry/geocoder metadata",
+      "derivation": "Record footprint/address/parcel-centroid method, source vintage, accuracy where supplied, original CRS and transformation. Unknown accuracy is not zero error.",
+      "review_gate": "G3",
+      "example": "A parcel centroid on a multi-building site triggers review before wind classification.",
+      "allowed_values": null,
+      "wiki": "docs/fields/coordinate_quality.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "jurisdiction",
+      "label": "Governing jurisdiction",
+      "group": "location",
+      "type": "string|null",
+      "definition": "Authority governing permits and applicable local code requirements.",
+      "source_ids": [
+        "COUNTY_GIS",
+        "PERMIT_RECORD"
+      ],
+      "source_locator": "Jurisdiction boundary and permit authority",
+      "derivation": "Determine from authoritative boundaries and permit evidence, not postal city alone. Resolve boundary conflicts.",
+      "review_gate": "G3",
+      "example": "Unincorporated county land may use a nearby postal city.",
+      "allowed_values": null,
+      "wiki": "docs/fields/jurisdiction.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "terrain",
+      "label": "Code wind exposure",
+      "group": "location",
+      "type": "string|null",
+      "definition": "Exposure category under the applicable wind-standard method.",
+      "source_ids": [
+        "CODE_TEXT",
+        "LAND_COVER",
+        "ICC_EXPOSURE"
+      ],
+      "source_locator": "Versioned directional exposure rules and dated surroundings",
+      "derivation": "Use B/C/D under the reviewed standard; record direction, fetch, height and changes in surroundings. This replaces the provisional A/B/C shorthand. Do not equate a land-cover pixel with exposure.",
+      "review_gate": "G3",
+      "example": "Boundary or mixed directional exposures require review.",
+      "allowed_values": [
+        "B",
+        "C",
+        "D",
+        null
+      ],
+      "wiki": "docs/fields/terrain.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "carrier_terrain",
+      "label": "Carrier terrain classification",
+      "group": "location",
+      "type": "string|null",
+      "definition": "Terrain category under a specifically named carrier rule.",
+      "source_ids": [
+        "CARRIER_RULE"
+      ],
+      "source_locator": "Applicable carrier definitions and effective date",
+      "derivation": "Separate from code exposure. No letter-for-letter mapping until carrier rules are reviewed; defer credit use.",
+      "review_gate": "G4",
+      "example": "Code exposure C does not by itself prove a carrier terrain factor.",
+      "allowed_values": null,
+      "wiki": "docs/fields/carrier_terrain.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "wind_region",
+      "label": "Wind region",
+      "group": "location",
+      "type": "string",
+      "definition": "Single display classification for the selected code context.",
+      "source_ids": [
+        "CODE_TEXT",
+        "COUNTY_GIS",
+        "ASCE_TOOL"
+      ],
+      "source_locator": "Jurisdiction, WBDR definition, wind report and applicable edition",
+      "derivation": "Evaluate HVHZ first, then WBDR outside HVHZ, then None only if both exclusions are established. Unknown remains distinct. Record code context and conditional criteria.",
+      "review_gate": "G3",
+      "example": "A confirmed HVHZ location displays HVHZ, without a second competing WBDR display field.",
+      "allowed_values": [
+        "HVHZ",
+        "WBDR",
+        "None",
+        "Unknown"
+      ],
+      "wiki": "docs/fields/wind_region.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "reference_code",
+      "label": "Common wind reference",
+      "group": "wind",
+      "type": "string",
+      "definition": "Common edition for location comparison.",
+      "source_ids": [
+        "FBC_ASCE_2023"
+      ],
+      "source_locator": "2023 FBC, 8th edition; exact supplements documented at rule approval",
+      "derivation": "Use FBC 2023 for reference comparisons. This is not proof of the code governing the existing building.",
+      "review_gate": "G3",
+      "example": "FBC 2023 (8th edition)",
+      "allowed_values": null,
+      "wiki": "docs/fields/reference_code.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "wind_speed_standard",
+      "label": "Reference wind-speed standard",
+      "group": "wind",
+      "type": "string",
+      "definition": "Standard used for the common location wind query.",
+      "source_ids": [
+        "FBC_ASCE_2023",
+        "ASCE_TOOL"
+      ],
+      "source_locator": "FBC reference and saved ASCE report settings",
+      "derivation": "Use ASCE 7-22 with the 2023 reference; retain report settings and applicable local adjustments.",
+      "review_gate": "G3",
+      "example": "ASCE 7-22",
+      "allowed_values": null,
+      "wiki": "docs/fields/wind_speed_standard.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "risk_category",
+      "label": "Risk category",
+      "group": "wind",
+      "type": "string|null",
+      "definition": "Risk category used for the relevant wind calculation.",
+      "source_ids": [
+        "CODE_TEXT",
+        "PERMIT_RECORD",
+        "ASCE_TOOL"
+      ],
+      "source_locator": "Occupancy and risk-category provisions; report input",
+      "derivation": "Establish applicable category or label a code-based assumption. Do not silently default every condominium to II; preserve the input and rationale.",
+      "review_gate": "G3",
+      "example": "Category II may be a supported assumption, not a verified design fact.",
+      "allowed_values": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        null
+      ],
+      "wiki": "docs/fields/risk_category.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "wind_speed",
+      "label": "Location-required wind speed (2023)",
+      "group": "wind",
+      "type": "number|null; mph",
+      "definition": "Site wind speed under the 2023 reference, with applicable Florida/local requirements.",
+      "source_ids": [
+        "ASCE_TOOL",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Saved report plus relevant FBC/local provisions",
+      "derivation": "Query approved coordinates, standard and risk category; reconcile local/HVHZ requirements. Never present this as the documented design speed of an existing building.",
+      "review_gate": "G3",
+      "example": "A 2023 location speed and a permit design speed may differ; keep both.",
+      "allowed_values": null,
+      "wiki": "docs/fields/wind_speed.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "wind_speed_basis",
+      "label": "Reference wind-speed basis",
+      "group": "wind",
+      "type": "string",
+      "definition": "Measurement and design basis accompanying the speed.",
+      "source_ids": [
+        "ASCE_TOOL",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Report metadata and code definitions",
+      "derivation": "Retain mph, ultimate/nominal basis, gust averaging and reference conditions. Any conversion must be explicit and versioned.",
+      "review_gate": "G3",
+      "example": "2023 reference: ultimate 3-second gust; confirm report conditions.",
+      "allowed_values": null,
+      "wiki": "docs/fields/wind_speed_basis.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "documented_design_speed",
+      "label": "Documented building design speed",
+      "group": "wind",
+      "type": "number|null; mph",
+      "definition": "Speed expressly recorded in building-specific design evidence.",
+      "source_ids": [
+        "PERMIT_RECORD"
+      ],
+      "source_locator": "Approved plans/design notes for the relevant scope",
+      "derivation": "Transcribe only with standard, basis, risk category and permit scope. Absence of records remains unknown.",
+      "review_gate": "G4",
+      "example": "No plan found -> unknown; do not copy the 2023 location speed.",
+      "allowed_values": null,
+      "wiki": "docs/fields/documented_design_speed.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "design_speed_standard",
+      "label": "Documented design standard",
+      "group": "wind",
+      "type": "string|null",
+      "definition": "Standard edition supporting the documented design speed.",
+      "source_ids": [
+        "PERMIT_RECORD"
+      ],
+      "source_locator": "Design notes and code references",
+      "derivation": "Preserve the exact edition and its speed basis. Keep distinct from reference ASCE 7-22.",
+      "review_gate": "G4",
+      "example": "ASCE edition is unknown if the design note only gives a speed.",
+      "allowed_values": null,
+      "wiki": "docs/fields/design_speed_standard.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "design_speed_basis",
+      "label": "Documented design-speed basis",
+      "group": "wind",
+      "type": "string|null",
+      "definition": "Ultimate/nominal and gust/fastest-mile basis from the design record.",
+      "source_ids": [
+        "PERMIT_RECORD"
+      ],
+      "source_locator": "Approved plan notes",
+      "derivation": "Record verbatim basis where available; do not compare numerically across bases without an approved conversion.",
+      "review_gate": "G4",
+      "example": "An old fastest-mile speed is not directly comparable to a 3-second-gust speed.",
+      "allowed_values": null,
+      "wiki": "docs/fields/design_speed_basis.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "permit_date",
+      "label": "Applicable permit date",
+      "group": "code",
+      "type": "date|null",
+      "definition": "Date relevant to selecting a governing construction or alteration rule.",
+      "source_ids": [
+        "PERMIT_RECORD"
+      ],
+      "source_locator": "Original permit and later scope-specific permits",
+      "derivation": "Retain exact date type and scope in evidence. Issue date, application date and completion date are not interchangeable; confirm which controls.",
+      "review_gate": "G4",
+      "example": "A roof-replacement permit supports the roof scope, not all building features.",
+      "allowed_values": null,
+      "wiki": "docs/fields/permit_date.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "permit_era_code",
+      "label": "Permit-era code",
+      "group": "code",
+      "type": "string|null",
+      "definition": "Applicable code edition for the relevant construction or alteration scope.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Permit evidence, effective dates and jurisdiction",
+      "derivation": "Resolve applicability before assigning minimum features. A construction year may support a labeled era assumption only under an approved rule; effective year alone cannot.",
+      "review_gate": "G4",
+      "example": "A 1980 building is not upgraded to the 2023 code floor merely by current location.",
+      "allowed_values": null,
+      "wiki": "docs/fields/permit_era_code.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "asce_opening_protection_statement",
+      "label": "ASCE opening-protection statement",
+      "group": "code",
+      "type": "string|null",
+      "definition": "Exact relevant wording and conditions in the saved hazard report.",
+      "source_ids": [
+        "ASCE_TOOL"
+      ],
+      "source_locator": "Building-specific report page, query inputs and retrieval date",
+      "derivation": "Capture report statement and referenced conditions. Distinguish WBDR information from a blanket installation or credit conclusion. No report has yet been acquired.",
+      "review_gate": "G3",
+      "example": "If wording is conditional, preserve the condition rather than converting it to an unconditional yes.",
+      "allowed_values": null,
+      "wiki": "docs/fields/asce_opening_protection_statement.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "opening_protection_required_2023",
+      "label": "Opening protection required (2023 reference)",
+      "group": "code",
+      "type": "string",
+      "definition": "Code requirement for the reference scenario and specified component scope.",
+      "source_ids": [
+        "ASCE_TOOL",
+        "CODE_TEXT"
+      ],
+      "source_locator": "ASCE report + exact 2023 FBC/local sections and exceptions",
+      "derivation": "Resolve yes/no/conditional/unknown with glazing/component, height, risk and region conditions. This is a requirement, not installed protection.",
+      "review_gate": "G4",
+      "example": "A conditional glazing requirement remains Conditional until applicability is resolved.",
+      "allowed_values": [
+        "Required",
+        "Not required",
+        "Conditional",
+        "Unknown"
+      ],
+      "wiki": "docs/fields/opening_protection_required_2023.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "opening_protection_required_permit_era",
+      "label": "Opening protection required (applicable era)",
+      "group": "code",
+      "type": "string",
+      "definition": "Requirement under the code actually applicable to that building/scope.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Permit-era sections and supported later alterations",
+      "derivation": "Evaluate separately from 2023 reference; unknown code/permit applicability stays Unknown.",
+      "review_gate": "G4",
+      "example": "Reference requirement Required can coexist with unknown permit-era requirement.",
+      "allowed_values": [
+        "Required",
+        "Not required",
+        "Conditional",
+        "Unknown"
+      ],
+      "wiki": "docs/fields/opening_protection_required_permit_era.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "assumed_opening_protection",
+      "label": "Assumed opening protection",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Code-floor scenario assumption derived from the applicable opening requirement.",
+      "source_ids": [
+        "PROJECT_METHOD",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Applicable-era requirement, component scope and approved rule ID",
+      "derivation": "Required -> assume minimum required protection with code-based-assumption status. Not required -> no protection assumed in this scenario; installed remains unknown. Conditional/Unknown -> unresolved. A separate reference_2023 context may show the 2023 requirement.",
+      "review_gate": "G4",
+      "example": "Required for specified glazing -> assume that minimum for that scope, not protection of every opening.",
+      "allowed_values": null,
+      "wiki": "docs/fields/assumed_opening_protection.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "opening_protection",
+      "label": "Verified installed opening protection",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Building-specific evidence of installed opening protection.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY"
+      ],
+      "source_locator": "Inspection/as-built/product records tied to components and date",
+      "derivation": "Require evidence of installed condition and scope. Code obligation or an approved-but-uncompleted permit alone is insufficient. Preserve partial protection.",
+      "review_gate": "G4",
+      "example": "Code requires protection but installation is undocumented -> observed value unknown.",
+      "allowed_values": null,
+      "wiki": "docs/fields/opening_protection.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "opening_protection_credit",
+      "label": "Carrier-allowed opening credit",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Credit allowed by an applicable carrier rule and evidence requirements.",
+      "source_ids": [
+        "CARRIER_RULE"
+      ],
+      "source_locator": "Rule effective date, component category and supporting evidence",
+      "derivation": "Do not transfer a code requirement or assumed protection directly into credit. Unreviewed rules leave credit unknown.",
+      "review_gate": "G4",
+      "example": "An assumed shutter requirement does not automatically earn a carrier credit.",
+      "allowed_values": null,
+      "wiki": "docs/fields/opening_protection_credit.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "roof_cover",
+      "label": "Roof cover",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Roof-cover material/system, age, installation/replacement scope and applicable code classification.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Building-specific evidence and approved component rule",
+      "derivation": "Keep observed and base contexts separate. Use verified evidence where available; derive a minimum only from applicable approved rules. Unsupported categories remain unknown; no universal post-2002 default.",
+      "review_gate": "G4",
+      "example": "A roof permit can establish an approved system; installation evidence is still separately evaluated.",
+      "allowed_values": null,
+      "wiki": "docs/fields/roof_cover.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "roof_deck_attachment",
+      "label": "Roof deck attachment",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Deck fastening schedule/system for the relevant roof, including spacing and fastener details when supported.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Building-specific evidence and approved component rule",
+      "derivation": "Keep observed and base contexts separate. Use verified evidence where available; derive a minimum only from applicable approved rules. Unsupported categories remain unknown; no universal post-2002 default.",
+      "review_gate": "G4",
+      "example": "Year built alone does not establish a verified nail spacing.",
+      "allowed_values": null,
+      "wiki": "docs/fields/roof_deck_attachment.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "secondary_water_resistance",
+      "label": "Secondary water resistance",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Secondary barrier system and extent, with precise definition and evidence.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Building-specific evidence and approved component rule",
+      "derivation": "Keep observed and base contexts separate. Use verified evidence where available; derive a minimum only from applicable approved rules. Unsupported categories remain unknown; no universal post-2002 default.",
+      "review_gate": "G4",
+      "example": "No documentation means unknown, not absent.",
+      "allowed_values": null,
+      "wiki": "docs/fields/secondary_water_resistance.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "roof_shape",
+      "label": "Roof shape",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Shape of the resolved building roof, with any required geometric proportions.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "CODE_TEXT",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Building-specific evidence and approved component rule",
+      "derivation": "Keep whole-roof observations, research candidates and code-floor assumptions separate. Use matched imagery/plans/inspections with mixed-roof proportions where required. A shape label does not establish pitch or carrier credit. Unsupported categories remain unknown; no universal post-2002 default.",
+      "review_gate": "G4",
+      "example": "A mixed hip/gable roof requires proportions before a carrier shape category is assigned.",
+      "allowed_values": null,
+      "wiki": "docs/fields/roof_shape.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "roof_to_wall_attachment",
+      "label": "Roof-to-wall attachment",
+      "group": "mitigation",
+      "type": "string|null",
+      "definition": "Connection system, scope and weakest-link convention where the approved rule requires one.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "CODE_TEXT"
+      ],
+      "source_locator": "Building-specific evidence and approved component rule",
+      "derivation": "Keep observed and base contexts separate. Use verified evidence where available; derive a minimum only from applicable approved rules. Unsupported categories remain unknown; no universal post-2002 default.",
+      "review_gate": "G4",
+      "example": "A code obligation is a base assumption; it is not a verified installed connector.",
+      "allowed_values": null,
+      "wiki": "docs/fields/roof_to_wall_attachment.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "rating_fallback",
+      "label": "Rating fallback",
+      "group": "mitigation",
+      "type": "object|null",
+      "definition": "Separate input used only if a downstream rating system requires a value.",
+      "source_ids": [
+        "CARRIER_RULE",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Named rating rule, reason and effect",
+      "derivation": "Do not overwrite observed or code-floor values. Full rating is outside this release; no fallback is activated by this scaffold.",
+      "review_gate": "G4",
+      "example": "An unknown feature can remain unknown even if a later rater needs an explicit fallback.",
+      "allowed_values": null,
+      "wiki": "docs/fields/rating_fallback.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "record_key",
+      "label": "Record key",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Stable identifier for an evidence, review or observation record.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Generate unique keys; preserve old records when superseded.",
+      "review_gate": "G5",
+      "example": "obs-0001",
+      "allowed_values": null,
+      "wiki": "docs/fields/record_key.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "subject_key",
+      "label": "Subject key",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Building, parcel or source-file entity to which a record applies.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Reference the correct entity and scope; do not attach parcel-level evidence to every building automatically.",
+      "review_gate": "G5",
+      "example": "Internal building key or county-qualified parcel key.",
+      "allowed_values": null,
+      "wiki": "docs/fields/subject_key.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "field_id",
+      "label": "Field ID",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Dictionary field described by an observation.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Require an existing field ID and corresponding wiki.",
+      "review_gate": "G5",
+      "example": "roof_cover",
+      "allowed_values": null,
+      "wiki": "docs/fields/field_id.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "context",
+      "label": "Value context",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Distinguishes observation, common reference and code-floor scenario.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Use observed, reference_2023, base_code_floor or research_candidate. research_candidate retains estimates for review without populating adopted facts or enabling the later likely scenario.",
+      "review_gate": "G5",
+      "example": "observed",
+      "allowed_values": null,
+      "wiki": "docs/fields/context.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "value",
+      "label": "Value",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Typed content conforming to the referenced dictionary field.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Use null for unknown numerical/text values; controlled categorical Unknown only where specified. Never coerce missing to false, zero or None region.",
+      "review_gate": "G5",
+      "example": "null for an undocumented installed feature.",
+      "allowed_values": null,
+      "wiki": "docs/fields/value.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "evidence_status",
+      "label": "Evidence status",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "How the substantive value is supported.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Use exactly verified, explicit carrier rule, code-based assumption or unknown. Calculated is a derivation type, not a fifth evidence status. Human approval does not change an assumption into a fact.",
+      "review_gate": "G5",
+      "example": "code-based assumption",
+      "allowed_values": null,
+      "wiki": "docs/fields/evidence_status.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "derivation_type",
+      "label": "Derivation type",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Mechanism producing a value.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Use source-reported, normalized, calculated, spatial, code-rule, manual-reviewed, visual-observation, visual-inference or numbering-rule. Preserve evidence status and input limitations separately.",
+      "review_gate": "G5",
+      "example": "calculated",
+      "allowed_values": null,
+      "wiki": "docs/fields/derivation_type.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "source_ids",
+      "label": "Source IDs",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Reference catalog and acquired assets supporting the value.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Require actual acquired evidence for production values; a planned catalog source is not evidence of a building fact.",
+      "review_gate": "G5",
+      "example": "DOR source plus specific acquired county file asset.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_ids.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "source_locator",
+      "label": "Source locator",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Exact source column, row, feature, page or section.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Keep enough detail to reproduce the lookup; pair with content hash and source version.",
+      "review_gate": "G5",
+      "example": "PARCEL_ID row reference and ACT_YR_BLT column.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_locator.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "source_uri",
+      "label": "Source URI",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Retrievable location of the source asset.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Use public URL or approved storage pointer without passwords, tokens or expiring access secrets.",
+      "review_gate": "G5",
+      "example": "A durable county download URL.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_uri.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "source_version",
+      "label": "Source version",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Vintage, submission or edition identity.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Retain file revision/RS_ID where applicable and document which Final release was selected.",
+      "review_gate": "G5",
+      "example": "2026 Final, selected submission identifier.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_version.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "source_sha256",
+      "label": "Source checksum",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "SHA-256 fingerprint of the exact input asset.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Hash retained bytes on acquisition; never invent checksums for sources not yet downloaded.",
+      "review_gate": "G5",
+      "example": "64 hexadecimal characters after acquisition.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_sha256.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "retrieved_at",
+      "label": "Retrieval time",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "UTC time the evidence was acquired.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Record actual retrieval time automatically; distinguish from source vintage.",
+      "review_gate": "G5",
+      "example": "An ISO 8601 UTC timestamp.",
+      "allowed_values": null,
+      "wiki": "docs/fields/retrieved_at.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "effective_at",
+      "label": "Applicable date",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Date or interval to which evidence or a rule applies.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Keep source effective date distinct from acquisition time and assessment year.",
+      "review_gate": "G5",
+      "example": "Permit/code effective interval.",
+      "allowed_values": null,
+      "wiki": "docs/fields/effective_at.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "rule_version",
+      "label": "Rule version",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Version of normalization, spatial, aggregation or code method.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Link rule/query file and Git commit; changed logic requires a new version and rerun impact review.",
+      "review_gate": "G5",
+      "example": "0.1.0 plus commit reference once implemented.",
+      "allowed_values": null,
+      "wiki": "docs/fields/rule_version.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "input_record_keys",
+      "label": "Input record keys",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Dependencies used in a derived value.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "List all relevant input observations, allocations and manual resolutions.",
+      "review_gate": "G5",
+      "example": "Keys for numerator, denominator and coverage observations.",
+      "allowed_values": null,
+      "wiki": "docs/fields/input_record_keys.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "review_status",
+      "label": "Review status",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Disposition of a required human review.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Use not_required, pending, approved, corrected or retain_unknown. These are workflow states, not evidence categories.",
+      "review_gate": "G5",
+      "example": "pending",
+      "allowed_values": null,
+      "wiki": "docs/fields/review_status.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "reviewer",
+      "label": "Reviewer",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Accountable person making a recorded review decision.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Populate only after actual review; a proposed role is not a signoff.",
+      "review_gate": "G5",
+      "example": "null until reviewed.",
+      "allowed_values": null,
+      "wiki": "docs/fields/reviewer.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "reviewed_at",
+      "label": "Review time",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "UTC time of an actual decision.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Leave null until review occurs; preserve prior decisions when revised.",
+      "review_gate": "G5",
+      "example": "null until reviewed.",
+      "allowed_values": null,
+      "wiki": "docs/fields/reviewed_at.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "decision_reason",
+      "label": "Decision reason",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Reason for a derivation, exception or review disposition.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Explain conflicting evidence, selected interpretation and dependent effects.",
+      "review_gate": "G5",
+      "example": "Retain unknown: two buildings share the same requested ID.",
+      "allowed_values": null,
+      "wiki": "docs/fields/decision_reason.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "run_id",
+      "label": "Run ID",
+      "group": "audit",
+      "type": "metadata",
+      "definition": "Identifier for a reproducible processing run.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Acquisition, derivation or review event; see data model",
+      "derivation": "Tie to source checksums, configuration, code commit and environment. No run exists at scoping.",
+      "review_gate": "G5",
+      "example": "null until a pipeline is run.",
+      "allowed_values": null,
+      "wiki": "docs/fields/run_id.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "0.1.0"
+    },
+    {
+      "id": "county_code",
+      "label": "DOR county code",
+      "group": "source_inventory",
+      "type": "string",
+      "definition": "Two-digit DOR county number, distinct from FIPS.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Match the publisher filename code and CO_NO against config/counties.json. Preserve it as a string.",
+      "review_gate": "G1",
+      "example": "11",
+      "allowed_values": null,
+      "wiki": "docs/fields/county_code.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_availability",
+      "label": "Source availability",
+      "group": "source_inventory",
+      "type": "enum",
+      "definition": "Availability of a county/year/Final candidate in the checked publisher listing.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "candidate_found requires one matching name/code/year/path. multiple_candidates requires review. not_listed is a directory coverage gap, not proof a file does not exist elsewhere.",
+      "review_gate": "G1",
+      "example": "candidate_found",
+      "allowed_values": [
+        "candidate_found",
+        "multiple_candidates",
+        "not_listed"
+      ],
+      "wiki": "docs/fields/source_availability.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "candidate_count",
+      "label": "Candidate count",
+      "group": "source_inventory",
+      "type": "integer",
+      "definition": "Number of publisher-listed files matching the county and requested Final vintage.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Count matching records before selection; duplicates are not silently deduplicated or ranked by modification date.",
+      "review_gate": "G1",
+      "example": "0 for the observed DeSoto listing gap.",
+      "allowed_values": null,
+      "wiki": "docs/fields/candidate_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_file_name",
+      "label": "Source file name",
+      "group": "source_inventory",
+      "type": "string|null",
+      "definition": "Publisher-listed archive name.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Retain exact name; validate county, year, Final token and folder. Do not infer certified revision date from the name.",
+      "review_gate": "G1",
+      "example": "Alachua 11 Final NAL 2026.zip",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_file_name.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_file_bytes",
+      "label": "Source file bytes",
+      "group": "source_inventory",
+      "type": "integer|null",
+      "definition": "Publisher-listed archive length in bytes.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Require downloaded archive length to match. A match is an integrity check, not proof of contents; retain SHA-256 and ZIP/schema checks separately.",
+      "review_gate": "G1",
+      "example": "A size mismatch stops acquisition validation.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_file_bytes.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "source_modified_at",
+      "label": "Publisher modification time",
+      "group": "source_inventory",
+      "type": "UTC timestamp|null",
+      "definition": "Modification time reported by the directory.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Preserve as publication metadata. Do not treat it as certification date, permit date or proof all VAB changes are incorporated.",
+      "review_gate": "G1",
+      "example": "An October publication time does not identify a final certification date.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_modified_at.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "acquisition_status",
+      "label": "Acquisition status",
+      "group": "source_inventory",
+      "type": "enum",
+      "definition": "Outcome of downloading and checking the selected source archive.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "not_acquired, acquired_validated or failed. acquired_validated means byte length, ZIP CRC, expected headers and first-row county/year/type checks passed; it does not mean all-row or G1 approval.",
+      "review_gate": "G1",
+      "example": "not_acquired for a county with no selected Final candidate.",
+      "allowed_values": [
+        "not_acquired",
+        "acquired_validated",
+        "failed"
+      ],
+      "wiki": "docs/fields/acquisition_status.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "validation_summary",
+      "label": "Source validation summary",
+      "group": "source_inventory",
+      "type": "string|null",
+      "definition": "Specific completed acquisition or full-row checks and their limits, or a source-scan error.",
+      "source_ids": [
+        "DOR_LIVE_NAL_DIRECTORY",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Publisher folder/file metadata and acquired archive; scripts/nal_sources.py",
+      "derivation": "Record checks from scripts/nal_sources.py for acquisition and scripts/nal_quality.py for full-row validation. State the scope and limits of each result; automated checks never imply human gate approval.",
+      "review_gate": "G1",
+      "example": "A full-row scan reconciles its source partitions; G1 approval remains pending.",
+      "allowed_values": null,
+      "wiki": "docs/fields/validation_summary.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-sources-0.1.0"
+    },
+    {
+      "id": "qa_status",
+      "label": "Full-row scan status",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Whether the acquired archive was fully scanned or the scan failed.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "complete means parsing reached the end and row-accounting assertions passed; it does not mean zero quality exceptions or gate approval. failed publishes unknown counts, not partial counts as complete.",
+      "review_gate": "G1",
+      "example": "complete",
+      "allowed_values": null,
+      "wiki": "docs/fields/qa_status.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "source_column",
+      "label": "Profiled source column",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Exact NAL column whose source values are summarized.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Map by header name. Current profiles cover NO_RES_UNTS, JV, TOT_LVG_AREA, ACT_YR_BLT, EFF_YR_BLT, CONST_CLASS, PHY_ADDR1, PHY_ADDR2, PHY_CITY and PHY_ZIPCD.",
+      "review_gate": "G1",
+      "example": "NO_RES_UNTS",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_column.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "source_use_code",
+      "label": "Source-control land-use cohort",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Normalized three-digit DOR use code for an aggregate source-control cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Apply the documented normalization to valid rows. 004 and 005 are candidate residential cohorts; 009 is separate relationship evidence. The use-code table also counts other valid use codes.",
+      "review_gate": "G1",
+      "example": "004",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_use_code.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "row_count",
+      "label": "Source row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Logical CSV data records in the stated file or profile cohort, excluding its header.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count logical records, including quoted multiline content as one record. A file-level row count includes quarantined records; a field-control count applies only to its declared cohort. Never interpret this as dwelling units or buildings.",
+      "review_gate": "G1",
+      "example": "Two condo source rows are two records, not proof of two buildings.",
+      "allowed_values": null,
+      "wiki": "docs/fields/row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "candidate_row_count",
+      "label": "Condo/cooperative candidate row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows passing structural/key metadata checks with normalized DOR_UC 004 or 005.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Add condo_row_count and cooperative_row_count. Retain missing physical attributes and flagged duplicate keys for explicit later review; these are candidates before deduplication or building resolution.",
+      "review_gate": "G1",
+      "example": "004 plus 005, excluding 009.",
+      "allowed_values": null,
+      "wiki": "docs/fields/candidate_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "excluded_row_count",
+      "label": "Other-use row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Structurally valid source rows with use codes outside 004/005.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count every valid noncandidate use, including 009. Exclusion from the residential candidate count is not proof there are no miscoded condo/cooperative records.",
+      "review_gate": "G1",
+      "example": "A valid 009 row is excluded from candidates but counted separately as common-area evidence.",
+      "allowed_values": null,
+      "wiki": "docs/fields/excluded_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "quarantined_row_count",
+      "label": "Quarantined source row count",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows that cannot enter the candidate/other-use partition because of structural or key metadata problems.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count each affected row once even when several checks fail: wrong row width, county, year, FILE_T, submission ID, missing parcel ID or invalid land-use code. Field-level missing features do not quarantine the entire risk.",
+      "review_gate": "G1",
+      "example": "One row with wrong county and year contributes one quarantined row.",
+      "allowed_values": null,
+      "wiki": "docs/fields/quarantined_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "condo_row_count",
+      "label": "Condominium candidate rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Valid source-row candidates with normalized DOR_UC 004.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count selected source records, retaining flagged duplicates. This is not a confirmed physical-building or dwelling-unit count.",
+      "review_gate": "G1",
+      "example": "004 contributes to this count; 005 does not.",
+      "allowed_values": null,
+      "wiki": "docs/fields/condo_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "cooperative_row_count",
+      "label": "Cooperative candidate rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Valid source-row candidates with normalized DOR_UC 005.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count records under the cooperative use code. A cooperative parcel can represent multiple units; do not replace unit count with this count.",
+      "review_gate": "G1",
+      "example": "One cooperative record can report more than one dwelling unit.",
+      "allowed_values": null,
+      "wiki": "docs/fields/cooperative_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "common_area_row_count",
+      "label": "Common-area source rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Valid source rows with normalized DOR_UC 009.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count separately for relationship review. These rows are already part of excluded_row_count and must not be added to candidate rows or partition totals a second time.",
+      "review_gate": "G1",
+      "example": "009 is supplemental relationship evidence, not automatically a dwelling unit.",
+      "allowed_values": null,
+      "wiki": "docs/fields/common_area_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "row_width_error_count",
+      "label": "CSV width-error rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose number of parsed fields differs from the source header.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Quarantine the row; count the check once. Logical CSV parsing supports quoted delimiters and multiline values.",
+      "review_gate": "G1",
+      "example": "A short row is quarantined rather than padded with assumed blanks.",
+      "allowed_values": null,
+      "wiki": "docs/fields/row_width_error_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "county_mismatch_count",
+      "label": "County-mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose CO_NO does not match the selected source county.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compare trimmed strings to the DOR code; missing values also fail. Quarantine the row.",
+      "review_gate": "G1",
+      "example": "CO_NO 12 in the Alachua 11 source fails.",
+      "allowed_values": null,
+      "wiki": "docs/fields/county_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "year_mismatch_count",
+      "label": "Assessment-year mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose ASMNT_YR does not match the selected assessment year.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Require 2026 for this run. Missing or different years are quarantined; no silent mixed-year records.",
+      "review_gate": "G1",
+      "example": "A 2025 record fails the 2026 check.",
+      "allowed_values": null,
+      "wiki": "docs/fields/year_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "file_type_mismatch_count",
+      "label": "Real-property type mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose FILE_T is not R.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "FILE_T denotes real property, not Final/Preliminary stage. The stage is established by source metadata. Missing or non-R values are quarantined.",
+      "review_gate": "G1",
+      "example": "FILE_T=F is invalid here even in a Final archive.",
+      "allowed_values": null,
+      "wiki": "docs/fields/file_type_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "missing_parcel_id_count",
+      "label": "Missing parcel-ID rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows with empty or whitespace-only PARCEL_ID.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Preserve nonblank identifiers as strings with leading zeros; quarantine a missing identifier rather than create one.",
+      "review_gate": "G1",
+      "example": "0001 and 1 remain distinct nonblank source identifiers.",
+      "allowed_values": null,
+      "wiki": "docs/fields/missing_parcel_id_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "invalid_use_code_count",
+      "label": "Invalid land-use-code rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose DOR_UC cannot be safely normalized to a code from 000 through 099.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Accept one to three ASCII digits after trimming, require numeric range 0-99, and pad to three digits. Reject blanks, decimal strings, negatives and excess digits; do not guess a use.",
+      "review_gate": "G1",
+      "example": "4 normalizes to 004; 4.0 is rejected.",
+      "allowed_values": null,
+      "wiki": "docs/fields/invalid_use_code_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "submission_mismatch_count",
+      "label": "Submission-ID mismatch rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose RS_ID differs from the acquired file submission observation or is missing.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compare every row with the acquisition manifest value. A mismatch is quarantined and must be reviewed as a potentially mixed submission.",
+      "review_gate": "G1",
+      "example": "One file with two distinct nonblank RS_ID values raises a mismatch.",
+      "allowed_values": null,
+      "wiki": "docs/fields/submission_mismatch_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "duplicate_key_count",
+      "label": "Repeated parcel-key groups",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Distinct parcel IDs repeated among structurally valid rows in one county/year source.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compare trimmed parcel-ID strings without removing punctuation or leading zeros. Count each repeated key once. Flag for group review; do not automatically discard any copy.",
+      "review_gate": "G1",
+      "example": "A key occurring three times contributes one duplicate key group.",
+      "allowed_values": null,
+      "wiki": "docs/fields/duplicate_key_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "duplicate_extra_row_count",
+      "label": "Extra repeated-key rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Occurrences beyond the first for repeated parcel keys in one county/year source.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Increment for each later occurrence. Retain all source rows and candidate controls until the group is reviewed.",
+      "review_gate": "G1",
+      "example": "A key occurring three times contributes two extra occurrences.",
+      "allowed_values": null,
+      "wiki": "docs/fields/duplicate_extra_row_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "normalized_use_code_count",
+      "label": "Normalized land-use-code rows",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Rows whose raw DOR_UC differs from its accepted normalized three-digit string.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count trimming or zero-padding changes; preserve original bytes in the source archive. Rejected codes do not count as successful normalization.",
+      "review_gate": "G1",
+      "example": "Raw 4 becomes 004 and increments this diagnostic.",
+      "allowed_values": null,
+      "wiki": "docs/fields/normalized_use_code_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "missing_value_count",
+      "label": "Missing profiled values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Blank or whitespace-only values in a specified source column and cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count missing separately from zero and invalid values. A missing optional second address line is a completeness observation, not necessarily a defect.",
+      "review_gate": "G1",
+      "example": "Empty NO_RES_UNTS is missing; 0 is a reported zero.",
+      "allowed_values": null,
+      "wiki": "docs/fields/missing_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "invalid_value_count",
+      "label": "Invalid profiled values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Nonblank values failing the stated column validation rule.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Use nonnegative numeric syntax for value/area; nonnegative integer syntax for units; four-digit year from 1 through assessment year; construction class 1-5; five-digit ZIP excluding 00000. Text address fields only check nonblankness. Record invalid source values externally without inventing replacements.",
+      "review_gate": "G1",
+      "example": "A future construction year is flagged for review, not replaced with the assessment year.",
+      "allowed_values": null,
+      "wiki": "docs/fields/invalid_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_count",
+      "label": "Valid profiled values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Nonblank values passing the stated source-column validation rule.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "For each field cohort, missing + invalid + valid must equal row_count. Format validity does not verify physical accuracy or completeness.",
+      "review_gate": "G1",
+      "example": "A five-digit ZIP passes syntax checking without proving the address location.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "zero_value_count",
+      "label": "Reported zero values",
+      "group": "source_quality",
+      "type": "integer|null",
+      "definition": "Nonblank numeric zero strings among profiled values.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Count source zero independently of validity. Zero units/value/area can pass numeric syntax; zero construction/year values fail their semantic rules. Never convert a blank to zero.",
+      "review_gate": "G1",
+      "example": "A year of 0000 is both a reported zero and an invalid construction year.",
+      "allowed_values": null,
+      "wiki": "docs/fields/zero_value_count.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_sum",
+      "label": "Valid source-value sum",
+      "group": "source_quality",
+      "type": "decimal string|null",
+      "definition": "Exact sum of valid numeric values for NO_RES_UNTS, JV or TOT_LVG_AREA in the specified cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Sum with decimal arithmetic, before building resolution or duplicate decisions. Report missing/invalid coverage beside it. Null if the field is not summable or no valid value exists; an actual zero sum remains zero. This is a source control, not a replacement-cost or verified exposure total.",
+      "review_gate": "G1",
+      "example": "Valid JV 100000 plus 200000 gives 300000; a third missing value is separately disclosed.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_sum.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_min",
+      "label": "Minimum valid source value",
+      "group": "source_quality",
+      "type": "decimal string|null",
+      "definition": "Smallest valid numeric value in the declared profile cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compute over valid numeric/year values only; null when no valid numeric value exists. Preserve the source-field units.",
+      "review_gate": "G1",
+      "example": "No valid year values yields null, not zero.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_min.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "valid_value_max",
+      "label": "Maximum valid source value",
+      "group": "source_quality",
+      "type": "decimal string|null",
+      "definition": "Largest valid numeric value in the declared profile cohort.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact acquired source archive hash, CSV member, source column and cohort; reports/2026-nal-quality",
+      "derivation": "Compute over valid numeric/year values only; flag outliers through human review rather than capping them. Preserve source-field units.",
+      "review_gate": "G1",
+      "example": "A large reported unit count remains visible for building-scope review.",
+      "allowed_values": null,
+      "wiki": "docs/fields/valid_value_max.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "row_number",
+      "label": "Private logical record locator",
+      "group": "source_quality",
+      "type": "integer",
+      "definition": "Logical CSV record number in a private exception log, with the header numbered one.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "External quality-run directory; county/year/stage exception JSONL and matching source manifest",
+      "derivation": "Count CSV records rather than physical lines; a quoted multiline record consumes one number. Combine with the source hash and member from the county control. Keep this locator outside public reports.",
+      "review_gate": "G1",
+      "example": "The first data record is 2, even if a later address spans several physical lines.",
+      "allowed_values": null,
+      "wiki": "docs/fields/row_number.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "parcel_id",
+      "label": "Private source parcel identifier",
+      "group": "source_quality",
+      "type": "string|null",
+      "definition": "A single source PARCEL_ID carried only in private source exception records.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "External quality-run directory; county/year/stage exception JSONL and matching source manifest",
+      "derivation": "Trim surrounding whitespace only; preserve leading zeros and punctuation. Null for an unparseable-width record. County, year and source archive come from the exception filename and matching manifest. Never publish these records in Git.",
+      "review_gate": "G1",
+      "example": "0001 remains distinct from 1.",
+      "allowed_values": null,
+      "wiki": "docs/fields/parcel_id.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "reason",
+      "label": "Private exception reason",
+      "group": "source_quality",
+      "type": "string",
+      "definition": "Machine-readable explanation for a row or field exception in external evidence storage.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "External quality-run directory; county/year/stage exception JSONL and matching source manifest",
+      "derivation": "Emit a structural/key mismatch, duplicate_parcel_key_requires_group_review or invalid_field_value as applicable. One row may have multiple reason entries; do not count exception-log lines as distinct affected records. For invalid_field_value, source_column identifies the affected field. Missing values are counted in field profiles without individual exception entries.",
+      "review_gate": "G1",
+      "example": "One row with both a county and year mismatch has two log entries and one quarantined-row count.",
+      "allowed_values": null,
+      "wiki": "docs/fields/reason.md",
+      "implementation_status": "implemented_pending_gate",
+      "method_version": "nal-quality-0.1.0"
+    },
+    {
+      "id": "roof_slope",
+      "label": "Roof slope",
+      "group": "building",
+      "type": "number|null",
+      "definition": "Supported roof pitch for the identified roof segment, expressed as rise per 12 horizontal units.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "BUILDING_IMAGERY"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Use plans, inspection or calibrated measurement. Numeric 4 means 4:12. Preserve segment scope in source_subject_scope; mixed roofs need separate observations, not one invented average. Unmeasured visual estimates go in candidate_value with the adopted value unknown.",
+      "review_gate": "G2",
+      "example": "4 = 4:12, only if the measurement and roof segment are supported.",
+      "allowed_values": null,
+      "wiki": "docs/fields/roof_slope.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "story_count_basis",
+      "label": "Story-count convention",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Explicit convention used to count a building's stories.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "CARRIER_RULE"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Record treatment of above/below-grade levels, parking/podium, mezzanine and rooftop structures and the applicable program rule. Keep residential floors and carrier story counts distinct where conventions differ.",
+      "review_gate": "G2",
+      "example": "Seven visible levels with two parking levels requires a stated counting convention.",
+      "allowed_values": null,
+      "wiki": "docs/fields/story_count_basis.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "building_form",
+      "label": "Building form",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Supported physical form, such as apartment-style, townhouse or rowhouse.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Use building-specific plans/records and appropriate imagery. Do not infer physical form from condominium ownership or association name. Resolve this input before applying program exceptions.",
+      "review_gate": "G2",
+      "example": "A condominium ownership label does not decide townhouse table treatment.",
+      "allowed_values": null,
+      "wiki": "docs/fields/building_form.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "multifamily_class_rule",
+      "label": "MF classification rule reference",
+      "group": "building",
+      "type": "string|null",
+      "definition": "Named program, manual/rule, version and applicability used for MF class.",
+      "source_ids": [
+        "CITIZENS_MF_REFERENCE",
+        "CARRIER_RULE"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Reference the approved rule and effective edition plus unit-count, building-form and story input records. The reviewed Citizens reference uses 5+ eligible units and story bands <=3, 4-6, >=7; current applicability and exceptions remain subject to G4.",
+      "review_gate": "G4",
+      "example": "Citizens PRM Rule 304.C.2 plus documented townhouse exception review.",
+      "allowed_values": null,
+      "wiki": "docs/fields/multifamily_class_rule.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "source_capture_date",
+      "label": "Image capture or claim publication date",
+      "group": "research",
+      "type": "date|null",
+      "definition": "Known capture/publication date of the specific image or source claim.",
+      "source_ids": [
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain provider precision and exact locator; do not replace unknown capture date with retrieval time. Source asset metadata can preserve an imprecise date in source_version while this date remains null.",
+      "review_gate": "G2",
+      "example": "An image retrieved in November can depict an earlier roof.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_capture_date.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "source_subject_scope",
+      "label": "Source subject and visible scope",
+      "group": "research",
+      "type": "string|null",
+      "definition": "Identified building, tower, unit, elevation or roof segment actually supported by a source.",
+      "source_ids": [
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Link to existing subject_key/building_key and record what is visible, obscured, partial or possibly unrelated. An association-wide photo does not establish a particular tower or unit.",
+      "review_gate": "G2",
+      "example": "North tower east elevation; podium base obscured.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_subject_scope.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "source_claim",
+      "label": "Source-reported claim",
+      "group": "research",
+      "type": "string|null",
+      "definition": "Exact or faithful attributed claim from a source before adopting it as a building fact.",
+      "source_ids": [
+        "UNIT_LISTING",
+        "COUNTY_PROPERTY"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain publisher, date, exact text/image locator and subject match; label transcription versus interpretation. A verified transcription does not verify the claim itself.",
+      "review_gate": "G2",
+      "example": "A listing reports block construction; structural confirmation is pending.",
+      "allowed_values": null,
+      "wiki": "docs/fields/source_claim.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "candidate_value",
+      "label": "Research candidate value",
+      "group": "research",
+      "type": "string|number|boolean|null",
+      "definition": "A proposed value or range for the field identified by field_id, separate from its adopted value.",
+      "source_ids": [
+        "PROJECT_METHOD",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Use research_candidate context for photo/listing inference; adopted value remains unknown unless supported. Preserve method, inputs, confidence and review. Candidate estimates cannot automatically enter base_code_floor or the deferred likely scenario.",
+      "review_gate": "G2",
+      "example": "Possible masonry is retained as a candidate while structural construction remains unknown.",
+      "allowed_values": null,
+      "wiki": "docs/fields/candidate_value.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "candidate_confidence",
+      "label": "Candidate confidence assessment",
+      "group": "research",
+      "type": "string|null",
+      "definition": "Qualitative unassessed/low/medium/high assessment of candidate support under a documented method.",
+      "source_ids": [
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Record rationale, visibility and independent-source support. Treat as an uncalibrated qualitative assessment, never a probability or permission to promote an estimate to fact.",
+      "review_gate": "G2",
+      "example": "High visibility of a roof outline does not reveal hidden connections.",
+      "allowed_values": [
+        "unassessed",
+        "low",
+        "medium",
+        "high",
+        null
+      ],
+      "wiki": "docs/fields/candidate_confidence.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_key",
+      "label": "Stable unit key",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Internal identifier for one resolved unit linked to its building_key.",
+      "source_ids": [
+        "PROJECT_METHOD",
+        "CONDO_PLAN"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Preserve raw source identifiers and aliases. Distinguish identical labels in different buildings/towers; uncertain matches remain unresolved. Do not equate a parcel record with one unit automatically.",
+      "review_gate": "G2",
+      "example": "Tower A unit 101 and Tower B unit 101 have different keys.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_key.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_label_raw",
+      "label": "Original unit label",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Unit/apartment identifier exactly as supplied by its source.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "UNIT_LISTING",
+        "CONDO_PLAN"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Extract from either address line or a dedicated field while retaining the full raw address. Preserve leading zeros, letters and tower/building tokens; do not derive a floor from this label alone.",
+      "review_gate": "G2",
+      "example": "A-0204 remains the original label.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_label_raw.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_label_normalized",
+      "label": "Normalized unit label",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Search/matching representation of a unit label under a versioned normalization rule.",
+      "source_ids": [
+        "PROJECT_METHOD",
+        "CONDO_PLAN"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Normalize only supported formatting variations; preserve original labels and meaningful prefixes/zeros. Do not strip a tower identifier or merge collisions without evidence.",
+      "review_gate": "G2",
+      "example": "UNIT 204 and #204 can be aliases within the same confirmed building.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_label_normalized.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_floor_label",
+      "label": "Reported unit floor label",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Source-reported marketed or official floor label for a unit.",
+      "source_ids": [
+        "CONDO_PLAN",
+        "UNIT_LISTING"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain labels such as 12, PH or mezzanine with source attribution. Distinguish a unit's internal levels from its location in the building. Do not equate this field with physical ordinal.",
+      "review_gate": "G2",
+      "example": "PH2 does not provide a numeric physical floor.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_floor_label.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_floor_ordinals",
+      "label": "Physical floors occupied by unit",
+      "group": "unit",
+      "type": "array of integers|null",
+      "definition": "Supported physical level ordinals occupied by the unit under its approved building-specific convention.",
+      "source_ids": [
+        "CONDO_PLAN",
+        "PERMIT_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "First above-grade physical level is 1; below-grade levels are -1, -2; no zero. Include above-grade podium/parking in physical order. Resolve grade and split levels first, retain all levels of multi-level units, and keep unknown as null. Marketing labels may skip numbers.",
+      "review_gate": "G2",
+      "example": "A duplex spanning physical levels 11 and 12 has [11, 12].",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_floor_ordinals.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "unit_floor_rule",
+      "label": "Unit-numbering rule reference",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Versioned building/tower/wing-specific rule or explicit schedule linking unit labels to floors.",
+      "source_ids": [
+        "CONDO_PLAN",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Validate against independent known unit-floor examples or an authoritative schedule; review held-out cases and exceptions before propagation. Store rule version in every assignment; no universal first-digit shortcut.",
+      "review_gate": "G2",
+      "example": "1204 is mapped only after the specific building's numbering pattern is validated.",
+      "allowed_values": null,
+      "wiki": "docs/fields/unit_floor_rule.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "property_tenure",
+      "label": "Property ownership form",
+      "group": "unit",
+      "type": "string|null",
+      "definition": "Supported condominium, cooperative or other ownership form of the linked record.",
+      "source_ids": [
+        "DOR_GUIDE_2026",
+        "OWNERSHIP_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Preserve source classification and legal-record scope. Tenure does not determine physical building form or imply that each cooperative dwelling has a separate parcel/deed.",
+      "review_gate": "G5",
+      "example": "A cooperative titleholder and individual member interest are different record roles.",
+      "allowed_values": null,
+      "wiki": "docs/fields/property_tenure.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "owner_name_raw",
+      "label": "Source-reported owner name",
+      "group": "ownership",
+      "type": "string|null",
+      "definition": "Party name exactly as reported by the dated ownership source.",
+      "source_ids": [
+        "OWNERSHIP_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Retain multiple parties and source identifiers; do not merge by name alone. Store outside public Git. A name does not establish residency, current legal title or beneficial ownership.",
+      "review_gate": "G5",
+      "example": "Two equal name strings are not automatically the same person.",
+      "allowed_values": null,
+      "wiki": "docs/fields/owner_name_raw.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "owner_relationship_type",
+      "label": "Source-reported ownership relationship",
+      "group": "ownership",
+      "type": "string|null",
+      "definition": "Role actually supported by the ownership source, such as assessor-reported owner, deed grantee or cooperative titleholder/member interest.",
+      "source_ids": [
+        "OWNERSHIP_RECORD"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Keep unit-party links and source observations separate. Do not infer membership or occupancy from a cooperative corporation's parcel ownership. Unknown role stays unknown.",
+      "review_gate": "G5",
+      "example": "Assessor-reported owner is distinct from a verified current deed grantee.",
+      "allowed_values": null,
+      "wiki": "docs/fields/owner_relationship_type.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "ownership_as_of",
+      "label": "Ownership observation as-of date",
+      "group": "ownership",
+      "type": "date|null",
+      "definition": "Date to which the source ownership statement applies, when known.",
+      "source_ids": [
+        "OWNERSHIP_RECORD",
+        "DOR_GUIDE_2026"
+      ],
+      "source_locator": "Exact source asset, subject, capture/publication date and record/image locator; see docs/imagery-unit-enrichment.md",
+      "derivation": "Distinguish assessment vintage, deed execution/recording and retrieval dates. Preserve source chronology and superseded observations; do not claim ownership is current solely because a record was retrieved today.",
+      "review_gate": "G5",
+      "example": "A 2026 tax-roll name is labeled to its source vintage, not assumed current after a sale.",
+      "allowed_values": null,
+      "wiki": "docs/fields/ownership_as_of.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "imagery-units-scope-0.1.0"
+    },
+    {
+      "id": "lowest_above_grade_level_use",
+      "label": "Lowest above-grade level use",
+      "group": "building",
+      "type": "string",
+      "definition": "Use of the ground/lowest above-grade physical level of the individual building, independent of marketed floor numbering.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CONDO_PLAN",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Building-specific floor-use/elevation plan, property record or dated image/listing locator; exact physical-level convention and visible scope required",
+      "derivation": "Identify physical level 1 under the documented building convention, including ground-level parking/access beneath an elevated structure. Classify residential, lobby, parking, mixed, other, open_unoccupied or unknown using matched plans, property records and dated views. A lobby plus garage is mixed; preserve components in source_subject_scope/source_claim. A visible garage entrance alone does not establish the whole level. Resolve sloping-grade/split-level ambiguity or retain unknown.",
+      "review_gate": "G2",
+      "example": "Parking and an enclosed lobby share the ground level: mixed, with both components recorded.",
+      "allowed_values": [
+        "residential",
+        "lobby",
+        "parking",
+        "mixed",
+        "other",
+        "open_unoccupied",
+        "unknown"
+      ],
+      "wiki": "docs/fields/lowest_above_grade_level_use.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "ground-level-scope-0.1.0"
+    },
+    {
+      "id": "lowest_above_grade_level_enclosure",
+      "label": "Lowest above-grade level enclosure",
+      "group": "building",
+      "type": "string",
+      "definition": "Observed enclosure of the same ground/lowest above-grade physical level: open, partially enclosed, enclosed or unknown.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CONDO_PLAN",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Building-specific floor-use/elevation plan, property record or dated image/listing locator; exact physical-level convention and visible scope required",
+      "derivation": "Record enclosure separately from use, with visible extent and date. An open parking area alongside an enclosed lobby can be partially_enclosed when the overall level is adequately documented. Obscured or incomplete views remain candidates or unknown. This descriptive field does not establish compliant flood openings, breakaway walls, floodproofing or a regulatory lowest-floor determination.",
+      "review_gate": "G2",
+      "example": "A garage can be open or enclosed; parking use does not decide enclosure.",
+      "allowed_values": [
+        "open",
+        "partially_enclosed",
+        "enclosed",
+        "unknown"
+      ],
+      "wiki": "docs/fields/lowest_above_grade_level_enclosure.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "ground-level-scope-0.1.0"
+    },
+    {
+      "id": "lowest_residential_floor_ordinal",
+      "label": "Lowest residential physical level",
+      "group": "building",
+      "type": "integer|null",
+      "definition": "Lowest physical level containing a dwelling unit, under the same building-specific convention as unit_floor_ordinals.",
+      "source_ids": [
+        "PERMIT_RECORD",
+        "CONDO_PLAN",
+        "COUNTY_PROPERTY",
+        "BUILDING_IMAGERY",
+        "UNIT_LISTING",
+        "PROJECT_METHOD"
+      ],
+      "source_locator": "Building-specific floor-use/elevation plan, property record or dated image/listing locator; exact physical-level convention and visible scope required",
+      "derivation": "Use a supported floor-use schedule or reconciled unit/plan evidence to identify the lowest level with residential units. Adopt the minimum ordinal only when lower-level coverage is sufficient to rule out lower dwellings; a partial listing sample is insufficient. Preserve below-grade negative ordinals where supported, no zero, and resolve split levels first. Lobby, parking and common amenities are not dwelling units. Keep null if unresolved; this ordinal is not measured height, elevation or an NFIP lowest-floor designation.",
+      "review_gate": "G2",
+      "example": "Physical level 1 is lobby/parking, level 2 parking, and homes begin on physical level 3: 3, even if listings call it floor 1.",
+      "allowed_values": null,
+      "wiki": "docs/fields/lowest_residential_floor_ordinal.md",
+      "implementation_status": "specified_not_implemented",
+      "method_version": "ground-level-scope-0.1.0"
+    }
+  ]
+}

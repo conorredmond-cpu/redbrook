@@ -1,0 +1,50 @@
+{
+  "project": "Florida condominium and cooperative building data",
+  "assessment_year": 2026,
+  "roll_stage": "F",
+  "expected_counties": 67,
+  "inclusion_use_codes": [
+    "004",
+    "005"
+  ],
+  "supporting_use_codes": [
+    "009"
+  ],
+  "reference_code": "FBC 2023 (8th edition)",
+  "reference_standard": "ASCE 7-22",
+  "wind_regions": [
+    "HVHZ",
+    "WBDR",
+    "None",
+    "Unknown"
+  ],
+  "evidence_statuses": [
+    "verified",
+    "explicit carrier rule",
+    "code-based assumption",
+    "unknown"
+  ],
+  "contexts": [
+    "observed",
+    "reference_2023",
+    "base_code_floor",
+    "research_candidate"
+  ],
+  "default_risk_category": null,
+  "likely_scenario_enabled": false,
+  "source_files_acquired": 67,
+  "buildings_assessed": 0,
+  "gates": {
+    "G1": "pending",
+    "G2": "pending",
+    "G3": "pending",
+    "G4": "pending",
+    "G5": "pending"
+  },
+  "final_source_files_acquired": 66,
+  "supplemental_source_files_acquired": 1,
+  "source_quality_status": "complete_pending_G1",
+  "source_quality_run_id": "nal-quality-2026-11-30T022024443758Z",
+  "source_quality_report": "reports/2026-nal-quality/README.md",
+  "g1_review_packet": "docs/reviews/g1-2026-source-population.md"
+}

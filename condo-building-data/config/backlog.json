@@ -1,0 +1,241 @@
+{
+  "linear_project_id": "P-RED-5",
+  "items": [
+    {
+      "key": "S01",
+      "title": "Inventory 2026 Final NAL for all 67 counties",
+      "depends_on": [],
+      "acceptance": "Selected Final revisions or explicit gaps; year/stage evidence and public coverage limitations recorded.",
+      "gate": "G1",
+      "status": "complete",
+      "linear_issue_id": "RED-90",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-90/inventory-2026-final-nal-for-all-67-counties"
+    },
+    {
+      "key": "S02",
+      "title": "Acquire selected files and register evidence",
+      "depends_on": [
+        "S01"
+      ],
+      "acceptance": "External files hashed; versions and source locators retained; no raw property data in Git.",
+      "gate": "G1",
+      "status": "complete",
+      "linear_issue_id": "RED-91",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-91/acquire-selected-files-and-register-evidence"
+    },
+    {
+      "key": "S03",
+      "title": "Verify condo/cooperative inclusion and reconcile county controls",
+      "depends_on": [
+        "S02",
+        "S15"
+      ],
+      "acceptance": "004/005 tested, 009 relationship treatment explicit, coding gaps reviewed; G1 approved.",
+      "gate": "G1",
+      "status": "in_review",
+      "linear_issue_id": "RED-92",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-92/verify-condocooperative-inclusion-and-reconcile-county-controls"
+    },
+    {
+      "key": "S04",
+      "title": "Implement annual parcel import and deduplication",
+      "depends_on": [
+        "S03"
+      ],
+      "acceptance": "Year/stage constraints and row accounting pass; source rows and duplicate/revision dispositions preserved.",
+      "gate": "G1",
+      "status": "not_started",
+      "linear_issue_id": "RED-93",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-93/implement-annual-parcel-import-and-deduplication"
+    },
+    {
+      "key": "S05",
+      "title": "Implement address normalization and requested ID candidates",
+      "depends_on": [
+        "S04"
+      ],
+      "acceptance": "Unit tokens removed across both lines; raw strings/ZIPs retained; ambiguous building tokens and collisions queued.",
+      "gate": "G2",
+      "status": "not_started",
+      "linear_issue_id": "RED-94",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-94/implement-address-normalization-and-requested-id-candidates"
+    },
+    {
+      "key": "S06",
+      "title": "Resolve building geometry and parcel-building relationships",
+      "depends_on": [
+        "S05"
+      ],
+      "acceptance": "Calibration covers overlapping condo polygons and multi-building parcels; no assumed one-parcel-one-building rule.",
+      "gate": "G2",
+      "status": "not_started",
+      "linear_issue_id": "RED-95",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-95/resolve-building-geometry-and-parcel-building-relationships"
+    },
+    {
+      "key": "S07",
+      "title": "Build and reconcile requested building aggregates",
+      "depends_on": [
+        "S06"
+      ],
+      "acceptance": "Units/value/area conserved; averages use matched populations; conflicts/missingness disclosed; G2 approved.",
+      "gate": "G2",
+      "status": "not_started",
+      "linear_issue_id": "RED-96",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-96/build-and-reconcile-requested-building-aggregates"
+    },
+    {
+      "key": "S08",
+      "title": "Establish coordinates, quality and jurisdiction",
+      "depends_on": [
+        "S06"
+      ],
+      "acceptance": "Points linked to geometry; uncertain geocodes/boundaries reviewed; datum and source dates retained.",
+      "gate": "G3",
+      "status": "not_started",
+      "linear_issue_id": "RED-97",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-97/establish-coordinates-quality-and-jurisdiction"
+    },
+    {
+      "key": "S09",
+      "title": "Define exposure, Wind Region and wind-reference workflow",
+      "depends_on": [
+        "S08"
+      ],
+      "acceptance": "Exposure method and region priority approved; edition/risk/standard/speed basis separate; local requirements addressed.",
+      "gate": "G3",
+      "status": "not_started",
+      "linear_issue_id": "RED-98",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-98/define-exposure-wind-region-and-wind-reference-workflow"
+    },
+    {
+      "key": "S10",
+      "title": "Capture wind reports and opening statements",
+      "depends_on": [
+        "S09"
+      ],
+      "acceptance": "Saved evidence includes inputs, report dates, scoped statements/conditions; G3 approved.",
+      "gate": "G3",
+      "status": "not_started",
+      "linear_issue_id": "RED-99",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-99/capture-wind-reports-and-opening-statements"
+    },
+    {
+      "key": "S11",
+      "title": "Collect permit-era and alteration evidence",
+      "depends_on": [
+        "S07",
+        "S08"
+      ],
+      "acceptance": "Construction/alteration scopes and applicable dates distinguished; effective-year shortcuts prohibited.",
+      "gate": "G4",
+      "status": "not_started",
+      "linear_issue_id": "RED-100",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-100/collect-permit-era-and-alteration-evidence"
+    },
+    {
+      "key": "S12",
+      "title": "Approve feature and opening-protection rule tables",
+      "depends_on": [
+        "S10",
+        "S11",
+        "S17"
+      ],
+      "acceptance": "Cited decision tables for all 12 fields; unresolved cases return unknown; code reviewer signs G4.",
+      "gate": "G4",
+      "status": "not_started",
+      "linear_issue_id": "RED-101",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-101/approve-feature-and-opening-protection-rule-tables"
+    },
+    {
+      "key": "S13",
+      "title": "Build observed and base code-floor tables",
+      "depends_on": [
+        "S12"
+      ],
+      "acceptance": "Requirements, assumptions, installed protection and carrier credits separated; every value has lineage and wiki.",
+      "gate": "G4",
+      "status": "not_started",
+      "linear_issue_id": "RED-102",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-102/build-observed-and-base-code-floor-tables"
+    },
+    {
+      "key": "S14",
+      "title": "Complete independent QA and reproducible release",
+      "depends_on": [
+        "S07",
+        "S13",
+        "S16",
+        "S17"
+      ],
+      "acceptance": "Stratified checks, coverage, reconciliation, hashes, approved gates and limitations recorded; G5 signed.",
+      "gate": "G5",
+      "status": "not_started",
+      "linear_issue_id": "RED-103",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-103/complete-independent-qa-and-reproducible-release"
+    },
+    {
+      "key": "S15",
+      "title": "Track DeSoto Preliminary until its 2026 Final NAL is available",
+      "depends_on": [
+        "S01"
+      ],
+      "acceptance": "Authoritative Final replacement acquired and validated, or explicit G1 coverage/scope disposition recorded; Preliminary never silently substituted.",
+      "gate": "G1",
+      "status": "not_started",
+      "linear_issue_id": "RED-104",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-104/track-desoto-preliminary-until-its-2026-final-nal-is-available"
+    },
+    {
+      "key": "S16",
+      "title": "Research building imagery, listing claims, stories and roof geometry",
+      "depends_on": [
+        "S06"
+      ],
+      "acceptance": "Building-matched dated evidence packs or explicit gaps; construction/story/roof claims, observations and candidates separated; calibrated G2 method and full source/field coverage. Ground-level use/enclosure and lowest residential level supported or explicitly unknown; mixed/obscured/basement/grade cases reviewed.",
+      "gate": "G2",
+      "status": "not_started",
+      "linear_issue_id": "RED-105",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-105/research-building-imagery-listing-claims-stories-and-roof-geometry"
+    },
+    {
+      "key": "S17",
+      "title": "Validate MF building classification rules and supported inputs",
+      "depends_on": [
+        "S16"
+      ],
+      "acceptance": "Named rule/edition, form, physical-building unit count and story convention approved; MF thresholds and exceptions reviewed; uncertain inputs do not create adopted classes.",
+      "gate": "G4",
+      "status": "not_started",
+      "linear_issue_id": "RED-106",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-106/validate-mf-building-classification-rules-and-supported-inputs"
+    },
+    {
+      "key": "S18",
+      "title": "Build unit register and validate building-specific floor numbering",
+      "depends_on": [
+        "S05",
+        "S06",
+        "S16"
+      ],
+      "acceptance": "Future extension: preserved unit aliases/identifiers, tower-specific floor rules, held-out calibration, exceptions and marketing/physical-floor separation; G2 method approval. Reconcile marketed labels with ground-level lobby/parking, lowest residential physical ordinal and podium/basement conventions.",
+      "gate": "G2",
+      "status": "not_started",
+      "linear_issue_id": "RED-107",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-107/build-unit-register-and-validate-building-specific-floor-numbering"
+    },
+    {
+      "key": "S19",
+      "title": "Plan later private unit-to-owner register and ownership history",
+      "depends_on": [
+        "S18"
+      ],
+      "acceptance": "Later phase: source-dated unit-party roles/history, cooperative distinctions, private storage, identity review and coverage reporting; no current owner collection or outreach.",
+      "gate": "G5",
+      "status": "not_started",
+      "linear_issue_id": "RED-108",
+      "linear_issue_url": "https://linear.app/redbrookinsurance/issue/RED-108/plan-later-private-unit-to-owner-register-and-ownership-history"
+    }
+  ],
+  "linear_project_url": "https://linear.app/redbrookinsurance/project/florida-condo-and-cooperative-building-data-2026-final-5d21e7a8aacf"
+}

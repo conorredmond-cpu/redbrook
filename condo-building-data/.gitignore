@@ -1,0 +1,19 @@
+# Keep actual evidence and generated property data outside the public repository.
+data/
+raw/
+artifacts/
+private/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.csv
+*.parquet
+*.db
+*.sqlite*
+*.gpkg
+*.zip
+*.pdf
+*.xlsx

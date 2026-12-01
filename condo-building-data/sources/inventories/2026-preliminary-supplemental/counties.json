@@ -1,0 +1,26 @@
+[
+  {
+    "record_key": "nal-2026-P-24",
+    "county_code": "24",
+    "county": "DeSoto",
+    "assessment_year": 2026,
+    "roll_stage": "P",
+    "source_availability": "candidate_found",
+    "candidate_count": 1,
+    "source_file_name": "DeSoto 24 Preliminary NAL 2026.zip",
+    "source_file_bytes": 1492194,
+    "source_modified_at": "2026-07-27T11:05:58Z",
+    "source_uri": "https://www.floridarevenue.com/property/dataportal/Documents/PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL/2026P/DeSoto%2024%20Preliminary%20NAL%202026.zip",
+    "source_locator": "DOR public NAL/2026P; supplemental evidence only, excluded from Final input manifest",
+    "source_version": "2E0A",
+    "source_sha256": "83b7a996ff801dd5ce564c2280115ef998d9d6db9b867610aba5568ac39e6e08",
+    "retrieved_at": "2026-11-30T01:40:38.136007Z",
+    "evidence_status": "verified",
+    "acquisition_status": "acquired_validated",
+    "validation_summary": "ZIP CRC passed; 165 unique columns; required column names present; first record county/year/FILE_T match; CSV=NAL24P202601.csv. All-row validation and inclusion reconciliation remain pending.",
+    "review_status": "pending",
+    "decision_reason": "User identified publisher-listed Preliminary source. Retained separately; never substituted into the 2026 Final dataset.",
+    "run_id": "nal-supplemental-2026-11-30T014037.077252Z",
+    "rule_version": "nal-sources-0.1.0"
+  }
+]
